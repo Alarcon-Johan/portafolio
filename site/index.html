@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Johan Martínez — mechanical CAD, robotics, embedded systems and prototyping portfolio.">
+<title>Johan Martínez — Mechatronics Portfolio</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="shell header">
+<a class="brand" href="#main"><span>JM</span> Johan Martínez</a>
+<nav aria-label="Sections">
+<a href="#projects" data-t="projects">Projects</a><a href="#skills" data-t="skills">Services</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a>
+</nav>
+<button id="language" type="button" lang="es">ES</button>
+</header>
+<main id="main" class="shell">
+<section class="hero">
+<div class="hero-copy">
+<p class="label" data-t="heroLabel">MECHATRONICS PORTFOLIO</p>
+<h1 data-t="headline">Mechatronics across
+hardware and software</h1>
+<p class="lede" data-t="intro">I’m Johan Martínez. I connect mechanical design, electronics and software to develop robotics and automation prototypes.</p>
+<ul class="disciplines"><li><span aria-hidden="true">⚙</span><span data-t="mechanical">Mechanical design</span></li><li><span aria-hidden="true">⎓</span><span data-t="embedded">Electronics &amp; embedded systems</span></li><li><span aria-hidden="true">&lt;/&gt;</span><span data-t="programming">Programming</span></li><li><span aria-hidden="true">◎</span><span data-t="vision">Computer vision</span></li><li><span aria-hidden="true">↻</span><span data-t="control">Robotics &amp; control</span></li></ul>
+<div class="actions"><a class="primary" href="#projects" data-t="work">Explore projects</a><a class="secondary" href="#contact" data-t="contact">Contact</a><a class="services-link" href="#skills" data-t="skills">Services</a></div>
+</div>
+<figure class="hero-figure"><div id="featured-viewer"><img class="initial-poster" src="./assets/defenitive.webp" alt="DFNTIVE" fetchpriority="high"></div><figcaption><div><strong>DFNTIVE</strong><span data-t="cad">Vision-guided bionic hand</span></div><pre aria-hidden="true">[ o ]──┤<i>▁▃▆▂▅</i>├</pre></figcaption></figure>
+</section>
+<section id="projects">
+<p class="label" data-t="portfolio">PORTFOLIO</p>
+<h2 data-t="selected">Selected projects</h2>
+<div id="project-list"><!-- chapters --></div>
+</section>
+<section class="section" id="skills"><p class="label" data-t="tools">REMOTE COLLABORATION</p><h2 data-t="skills">Services</h2><div id="skill-list" class="skills"></div></section>
+<section class="section about" id="about"><div><p class="label" data-t="about">About</p><h2>Johan Martínez</h2><p class="lede" data-t="bio">I study Mechatronics Engineering at Universidad del Valle de México. My project work brings together mechanical design, electronics and programming, from CAD assemblies to control and prototyping.</p></div><div id="portrait"></div></section>
+<section class="section contact" id="contact"><p class="label" data-t="contact">Contact</p><h2 data-t="collab">Work with me</h2><p class="lede" data-t="contactIntro">I’m interested in remote work in CAD design, prototyping, robotics, embedded systems and automation.</p><div class="actions" id="contact-links"></div></section>
+</main>
+<footer class="shell footer">Johan Martínez <span data-t="footer">Mechatronics · Robotics · CAD</span></footer>
+<dialog id="cad-dialog" aria-labelledby="cad-caption">
+  <div class="cad-viewer">
+    <form method="dialog"><button autofocus data-t="closeGallery">Close</button></form>
+    <img id="cad-image" alt="">
+    <p id="cad-caption" aria-live="polite"></p>
+    <div class="cad-navigation">
+      <button type="button" id="cad-prev" data-t="previousImage">Previous</button>
+      <button type="button" id="cad-next" data-t="nextImage">Next</button>
+    </div>
+  </div>
+</dialog>
+</body></html>

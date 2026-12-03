@@ -1,0 +1,33 @@
+/dist/
+
+/public/models/HUGH.avi
+
+# Dependencies, caches and local Python environments
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editable CAD sources
+*.[sS][tT][eE][pP]
+*.[sS][tT][pP]
+*.[fF]3[zZ]
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.npmrc
+.netrc
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+credentials*.json
+service-account*.json
+secrets/
+.agents/
+.codex/

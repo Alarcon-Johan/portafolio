@@ -1,0 +1,173 @@
+[
+  {
+    "id": "dfntive",
+    "poster": "defenitive.webp",
+    "model": "DEFENITIVE_web.glb",
+    "title": [
+      "DFNTIVE — Vision-Guided Bionic Hand",
+      "DFNTIVE — Mano biónica guiada por visión"
+    ],
+    "stage": [
+      "Architecture and prototyping",
+      "Arquitectura y prototipado"
+    ],
+    "details": [
+      [
+        "I designed an architecture with 18 servos: 16 for hand and finger motion and two MG995 servos for the wrist. The electronics work used two Arduino boards over I²C and buck converters for power regulation.",
+        "Diseñé una arquitectura con 18 servomotores: 16 para la mano y los dedos y dos MG995 para la muñeca. Trabajé con dos placas Arduino comunicadas por I²C y convertidores buck para regular la alimentación."
+      ],
+      [
+        "I worked on a Python vision control system designed to observe a human hand through a camera and mirror its movements.",
+        "Trabajé en un sistema de control con visión artificial en Python para observar una mano humana con una cámara e imitar sus movimientos."
+      ]
+    ],
+    "brief": [
+      "Translate camera observations of a human hand into motion commands.",
+      "Traducir los movimientos de una mano observados por cámara en órdenes de movimiento."
+    ],
+    "gallery": [
+      {
+        "file": "dfntive-cad-1.webp",
+        "label": [
+          "Assembly",
+          "Ensamble"
+        ]
+      },
+      {
+        "file": "dfntive-cad-2.webp",
+        "label": [
+          "Forearm detail",
+          "Detalle del antebrazo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hugh",
+    "poster": "hugh.webp",
+    "model": "HUGH6_web.glb",
+    "up": "z",
+    "title": [
+      "HUGH — Robotic Hand CAD Design",
+      "HUGH — Diseño CAD de mano robótica"
+    ],
+    "stage": [
+      "Mechanical CAD",
+      "CAD mecánico"
+    ],
+    "details": [
+      [
+        "Robotic hand and prosthesis CAD design with finger, wrist and forearm structures. I designed and assembled it in Fusion 360.",
+        "Diseño CAD de mano y prótesis robótica con estructura de dedos, muñeca y antebrazo. Realicé el diseño y el ensamble en Fusion 360."
+      ],
+      [
+        "The 3D model shows the geometry and mechanical layout of the assembly.",
+        "El modelo 3D permite inspeccionar la geometría y la disposición mecánica del ensamble."
+      ]
+    ],
+    "brief": [
+      "Arrange the fingers, wrist and forearm in one inspectable mechanical assembly.",
+      "Integrar dedos, muñeca y antebrazo en un ensamble mecánico que pueda inspeccionarse."
+    ],
+    "gallery": [
+      {
+        "file": "hugh-cad-1.webp",
+        "label": [
+          "Hand assembly",
+          "Ensamble de la mano"
+        ]
+      }
+    ],
+    "video": {
+      "file": "hugh-motion.webm",
+      "poster": "hugh.webp",
+      "label": [
+        "CAD animation of the HUGH hand",
+        "Animación CAD de la mano HUGH"
+      ]
+    }
+  },
+  {
+    "id": "nopal",
+    "poster": "nopal.webp",
+    "model": "Maquina_web.glb",
+    "title": [
+      "Automated Nopal Processing Machine",
+      "Máquina automatizada para procesar nopales"
+    ],
+    "stage": [
+      "Mechanical CAD · Control development",
+      "CAD mecánico · Desarrollo de control"
+    ],
+    "details": [
+      [
+        "I designed the rollers, transmission, guides and adjustment mechanism in Fusion 360. The CAD showcases their mechanical layout.",
+        "Diseñé los rodillos, la transmisión, las guías y el mecanismo de ajuste en Fusion 360. El CAD muestra su disposición mecánica."
+      ],
+      [
+        "The planned automatic adjustment uses a spring-loaded roller follower, a potentiometer and a NEMA 23 stepper driven by a TB6600.",
+        "El ajuste automático previsto usa un palpador de rodillos con resorte, un potenciómetro y un motor paso a paso NEMA 23 con driver TB6600."
+      ],
+      [
+        "My development work includes an Arduino Mega, a 24 V supply, a buck converter and PETG 3D printing for mechanism components.",
+        "En el desarrollo he trabajado con Arduino Mega, una fuente de 24 V, un convertidor buck e impresión 3D en PETG para componentes del mecanismo."
+      ]
+    ],
+    "brief": [
+      "Guide nopal pads between rollers and allow the mechanism to adjust to their thickness.",
+      "Guiar los nopales entre rodillos y permitir que el mecanismo se ajuste a su espesor."
+    ],
+    "gallery": [
+      {
+        "file": "nopal-cad-1.webp",
+        "label": [
+          "Machine frame",
+          "Bastidor"
+        ]
+      },
+      {
+        "file": "nopal-cad-2.webp",
+        "label": [
+          "Roller assembly",
+          "Ensamble de rodillos"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qdd",
+    "poster": "qdd.webp",
+    "model": "QDD1_web.glb",
+    "title": [
+      "QDD1 — Robotic Actuator Concept",
+      "QDD1 — Concepto de actuador robótico"
+    ],
+    "stage": [
+      "Concept assembly · In development",
+      "Ensamble conceptual · En desarrollo"
+    ],
+    "details": [
+      [
+        "I’m developing a CAD actuator assembly that explores integrating a brushless motor, drive electronics and mechanical reduction for robotics.",
+        "Estoy desarrollando un ensamble CAD de actuador que explora la integración de un motor brushless, electrónica de accionamiento y reducción mecánica para robótica."
+      ],
+      [
+        "My actuator development work includes encoders and the study of field-oriented control (FOC).",
+        "Mi línea de desarrollo de actuadores incluye encoders y el estudio del control orientado al campo (FOC)."
+      ]
+    ],
+    "brief": [
+      "Package a motor, drive electronics and reduction stage within a robotic actuator.",
+      "Integrar un motor, su electrónica y la reducción en un actuador robótico."
+    ],
+    "gallery": [
+      {
+        "file": "qdd-cad-1.webp",
+        "label": [
+          "Actuator assembly",
+          "Ensamble del actuador"
+        ]
+      }
+    ]
+  }
+]
