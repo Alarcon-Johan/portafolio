@@ -1,30 +1,70 @@
-# Johan Martínez · Portafolio
+# Johan Martínez — Mechatronics Portfolio
 
-Sitio estático bilingüe con HTML, CSS, JavaScript y un visor WebGL 2. No requiere paquetes, CDN ni backend. Python 3 se usa para preparar la carpeta de publicación.
+[View the live portfolio](https://alarcon-johan.github.io/portafolio/)
 
-## Abrir en local
+An interactive portfolio featuring mechanical design, robotics, embedded systems and computer vision projects. Visitors can inspect four CAD assemblies in a browser-based 3D viewer.
 
-Desde la raíz del proyecto:
+## Featured projects
 
-```sh
+| Project | Focus |
+| --- | --- |
+| **DFNTIVE** | Bionic hand design combining mechanical actuation, embedded control and vision-guided movement. |
+| **HUGH** | Robotic hand and forearm CAD assembly. A separate design from DFNTIVE. |
+| **Nopal processing machine** | Mechanical transmission and roller assembly, with an automated adjustment concept. |
+| **QDD1** | Robotic actuator CAD concept exploring a brushless motor, drive electronics and mechanical reduction. |
+
+The 3D models show design work and project development. They should not be interpreted as evidence of clinical certification, production validation or measured performance.
+
+## Technology
+
+- **Portfolio:** HTML, CSS, JavaScript and WebGL 2
+- **Build script:** Python 3
+- **3D assets:** GLB models prepared from CAD assemblies
+- **Hosting:** GitHub Pages
+
+The published GLB files are optimized for visual inspection. They currently use uniform materials and do not expose individual mechanical components for animation or exploded views. Original STEP and Fusion 360 files are not included in this repository.
+
+## Run locally
+
+From the repository root:
+
+```bash
 python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Abre http://localhost:8000/. Repite la compilación tras editar el contenido. El servidor entrega únicamente `dist/`. Usa Ctrl+C para detenerlo.
+Open **http://localhost:8000/**. Run the build command again after changing site content, then refresh the browser. Stop the server with `Ctrl+C`.
 
-Para comprobar una ruta de proyecto, ejecuta `python3 -m http.server 8000` desde la raíz y abre http://localhost:8000/dist/. El segmento `/dist/` cumple el mismo papel que `/nombre-del-repositorio/` en Pages. Los scripts, imágenes y GLB utilizan rutas relativas.
+No package installation, CDN or backend is required.
 
-## Editar contenido y medios
+## Project structure
 
-- En `site/index.html` están los textos generales en inglés. En `site/content.js` están sus traducciones y el contenido de los servicios en ambos idiomas. Los capítulos se editan en `site/projects.json`. Cada par representa inglés y español, en ese orden.
-- Completa `profile` en `site/content.js` con el correo, las URLs públicas de GitHub y LinkedIn y, si lo deseas, un retrato como `./assets/retrato.webp`.
-- Coloca fotos y videos optimizados en `site/assets/`. Completa `dfntiveMedia.image` y `dfntiveMedia.video` para mostrarlos.
-- Para actualizar el modelo de DEFENITIVE, pon el GLB en `public/models/` e indica su nombre de archivo en el campo `model` de la ficha de DFNTIVE en `site/projects.json`. El visor admite GLB 2.0 sin compresión con una malla de triángulos indexados, posiciones y normales. Usa geometría en coordenadas finales, con Y hacia arriba por defecto.
-- Las vistas previas WebP fueron generadas a partir de sus GLB. Los modelos se descargan al abrir su visor. El giro automático es opcional y se desactiva con la preferencia de movimiento reducido. Los archivos originales de CAD, como STEP y F3Z, quedan fuera de la compilación.
+```text
+site/                 Website source, content and media
+public/models/        Four GLB models used by the viewer
+scripts/build.py      Validates the models and generates dist/
+.github/workflows/    GitHub Pages deployment workflow
+dist/                 Generated output; not committed to Git
+```
 
-## Publicar en GitHub Pages
+## Edit the portfolio
 
-Tras revisar el sitio, sube el código a un repositorio público de GitHub llamado `portafolio`. Es un sitio estático sin framework. HTML, CSS, JavaScript y los modelos usan rutas relativas, por lo que `/portafolio/` funciona sin configurar una ruta base. En **Settings → Pages**, selecciona **GitHub Actions** como fuente. Luego ve a **Actions → GitHub Pages → Run workflow**, elige la rama y ejecuta el flujo manual. La URL que informa el flujo tendrá normalmente el formato `https://usuario.github.io/portafolio/`. Para publicar cambios, vuelve a ejecutar el flujo.
+- General English copy: `site/index.html`
+- Translations and profile details: `site/content.js`
+- Project chapters: `site/projects.json`
+- Photos and videos: `site/assets/`
+- 3D models: `public/models/`
 
-El workflow se ejecuta manualmente y publica únicamente `dist/`, que contiene el sitio compilado, las imágenes y el video web, y los cuatro GLB definidos en `scripts/build.py`. La carpeta generada se excluye de Git.
+Keep model filenames consistent with `site/projects.json` and `scripts/build.py`. The build validates that all four required GLB files are present.
+
+## Deployment
+
+The site is published with GitHub Pages. After pushing changes to `main`, open **Actions → GitHub Pages → Run workflow** and select `main`. The workflow builds the site and deploys the contents of `dist/`.
+
+## Contact
+
+Visit the [portfolio](https://alarcon-johan.github.io/portafolio/) for current contact links and project details.
+
+---
+
+The designs, models, text and images in this repository are presented as portfolio work. No license granting reuse of these materials is included.
