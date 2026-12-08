@@ -1,5 +1,5 @@
 import { projects } from './projects.js';
-import { profile, dfntiveMedia, spanish, ui, skills } from './content.js';
+import { profile, dfntiveMedia, spanish, ui, services, process, experience, fiverr } from './content.js';
 
 let language = 0;
 const translated = [];
@@ -27,7 +27,7 @@ for (const node of document.querySelectorAll('[data-alt]')) {
 document.querySelector('#language').addEventListener('click', event => {
   language = 1 - language;
   document.documentElement.lang = pick(['en','es']);
-  document.title = pick(['Johan Martínez — Mechatronics Portfolio','Johan Martínez — Portafolio de mecatrónica']);
+  document.title = pick(['Johan Martínez — Prototype Developer: Hardware & Software','Johan Martínez — Desarrollador de prototipos: hardware y software']);
   event.currentTarget.lang = pick(['es','en']);
   event.currentTarget.textContent = pick(['ES','EN']);
   event.currentTarget.setAttribute('aria-label', pick(['Español','English']));
@@ -258,10 +258,32 @@ for (const project of projects) {
     }
   }
 }
-for (const [title,copy] of skills) {
-  const card = element('article', document.querySelector('#skill-list'), 'skill');
-  localize(element('h3',card),title);
-  localize(element('p',card),copy);
+const serviceList = document.querySelector('#service-list');
+for (const service of services) {
+  const card = element('article', serviceList, 'service');
+  element('span', card, 'service-icon').textContent = service.icon;
+  card.lastChild.setAttribute('aria-hidden', 'true');
+  localize(element('h3', card), service.title);
+  localize(element('p', card), service.copy);
+  const list = element('ul', card);
+  for (const item of service.items) localize(element('li', list), item);
+  const order = element('a', card, 'service-link');
+  order.href = fiverr;
+  order.target = '_blank';
+  order.rel = 'noopener';
+  localize(order, ui.order);
+}
+const processList = document.querySelector('#process-list');
+for (const [title, copy] of process) {
+  const step = element('li', processList, 'step');
+  localize(element('h3', step), title);
+  localize(element('p', step), copy);
+}
+const experienceList = document.querySelector('#experience-list');
+for (const [title, copy] of experience) {
+  const entry = element('li', experienceList);
+  localize(element('strong', entry), title);
+  localize(element('span', entry), copy);
 }
 if (profile.portrait) {
   const portrait = element('img',document.querySelector('#portrait'));
@@ -271,8 +293,8 @@ if (profile.portrait) {
 }
 const contact = document.querySelector('#contact-links');
 const contactMethods = [
-  [ui.email, profile.email && 'mailto:' + profile.email],
   [['WhatsApp','WhatsApp'], profile.whatsapp && 'https://wa.me/' + profile.whatsapp],
+  [ui.email, profile.email && 'mailto:' + profile.email],
   [['LinkedIn','LinkedIn'], profile.linkedin],
   [['GitHub','GitHub'], profile.github]
 ];
@@ -282,4 +304,4 @@ for (const [label,href] of contactMethods) {
   link.href = href;
   localize(link,label);
 }
-if (!contact.children.length) localize(element('p',contact), ui.pending);
+

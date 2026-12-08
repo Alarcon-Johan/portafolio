@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Johan Martínez — mechanical CAD, robotics, embedded systems and prototyping portfolio.">
-<title>Johan Martínez — Mechatronics Portfolio</title>
+<title>Johan Martínez — Prototype Developer: Hardware &amp; Software</title>
+<meta name="description" content="Freelance prototype developer in Monterrey, Mexico: ESP32 and Arduino firmware (including fixing AI-generated code), Fusion 360 enclosures and functional parts, computer vision and Blender product animations.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Johan Martínez — Prototype Developer: Hardware &amp; Software">
+<meta property="og:description" content="ESP32/Arduino firmware, Fusion 360 enclosures, computer vision and 3D product animations. Remote, worldwide.">
+<meta property="og:url" content="https://alarcon-johan.github.io/portafolio/">
+<meta property="og:image" content="https://alarcon-johan.github.io/portafolio/assets/defenitive.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0d10">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.js"></script>
 </head>
@@ -13,32 +20,49 @@
 <header class="shell header">
 <a class="brand" href="#main"><span>JM</span> Johan Martínez</a>
 <nav aria-label="Sections">
-<a href="#projects" data-t="projects">Projects</a><a href="#skills" data-t="skills">Services</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a>
+<a href="#services" data-t="skills">Services</a><a href="#projects" data-t="projects">Projects</a><a href="#process" data-t="processNav">Process</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a>
 </nav>
-<button id="language" type="button" lang="es">ES</button>
+<div class="header-actions"><a class="primary hire fiverr-link" href="https://www.fiverr.com/johan_alar" target="_blank" rel="noopener" data-t="hire">Hire me</a><button id="language" type="button" lang="es">ES</button></div>
 </header>
 <main id="main" class="shell">
 <section class="hero">
 <div class="hero-copy">
-<p class="label" data-t="heroLabel">MECHATRONICS PORTFOLIO</p>
-<h1 data-t="headline">Mechatronics across
-hardware and software</h1>
-<p class="lede" data-t="intro">I’m Johan Martínez. I connect mechanical design, electronics and software to develop robotics and automation prototypes.</p>
-<ul class="disciplines"><li><span aria-hidden="true">⚙</span><span data-t="mechanical">Mechanical design</span></li><li><span aria-hidden="true">⎓</span><span data-t="embedded">Electronics &amp; embedded systems</span></li><li><span aria-hidden="true">&lt;/&gt;</span><span data-t="programming">Programming</span></li><li><span aria-hidden="true">◎</span><span data-t="vision">Computer vision</span></li><li><span aria-hidden="true">↻</span><span data-t="control">Robotics &amp; control</span></li></ul>
-<div class="actions"><a class="primary" href="#projects" data-t="work">Explore projects</a><a class="secondary" href="#contact" data-t="contact">Contact</a><a class="services-link" href="#skills" data-t="skills">Services</a></div>
+<p class="label" data-t="heroLabel">PROTOTYPE DEVELOPER · HARDWARE + SOFTWARE</p>
+<h1 data-t="headline">From idea to a
+working prototype</h1>
+<p class="lede" data-t="intro">I’m Johan, a mechatronics developer in Monterrey, Mexico. I design the enclosure, write the firmware and build the vision software, so your project doesn’t bounce between three freelancers.</p>
+<ul class="disciplines"><li><span aria-hidden="true">⎓</span><span data-t="embedded">ESP32 &amp; Arduino firmware</span></li><li><span aria-hidden="true">⚙</span><span data-t="mechanical">Fusion 360 CAD</span></li><li><span aria-hidden="true">◎</span><span data-t="vision">Computer vision</span></li><li><span aria-hidden="true">▣</span><span data-t="animation">3D product animation</span></li></ul>
+<div class="actions"><a class="primary fiverr-link" href="https://www.fiverr.com/johan_alar" target="_blank" rel="noopener" data-t="hireFiverr">Hire me on Fiverr</a><a class="secondary" href="#contact" data-t="quote">Get a free quote</a><a class="services-link" href="#projects" data-t="work">See my projects</a></div>
+<ul class="trust"><li data-t="trust1">Remote · worldwide</li><li data-t="trust2">Replies within 24 h</li><li data-t="trust3">Source files included</li></ul>
 </div>
 <figure class="hero-figure"><div id="featured-viewer"><img class="initial-poster" src="./assets/defenitive.webp" alt="DFNTIVE" fetchpriority="high"></div><figcaption><div><strong>DFNTIVE</strong><span data-t="cad">Vision-guided bionic hand</span></div><pre aria-hidden="true">[ o ]──┤<i>▁▃▆▂▅</i>├</pre></figcaption></figure>
 </section>
+
+<section class="section" id="services"><p class="label" data-t="servicesLabel">WHAT I CAN BUILD FOR YOU</p><h2 data-t="skills">Services</h2><p class="lede section-lede" data-t="servicesIntro">Pick one service or combine them. Every job ends with working files you own: source code, STEP/STL, renders and a short guide.</p><div id="service-list" class="services"></div>
+<aside class="callout"><div><p class="label" data-t="aiLabel">NEW · AI CODE RESCUE</p><h3 data-t="aiTitle">ChatGPT wrote your ESP32 code and it doesn’t work?</h3><p data-t="aiCopy">AI-generated firmware often compiles but fails on real hardware: wrong pins, invented registers, blocking loops, broken Wi-Fi or sensor libraries. Send me the code and your board. I find the bug, fix it, test it on hardware and explain what was wrong.</p></div><a class="primary fiverr-link" href="https://www.fiverr.com/johan_alar" target="_blank" rel="noopener" data-t="aiCta">Fix my code</a></aside>
+</section>
+
 <section id="projects">
 <p class="label" data-t="portfolio">PORTFOLIO</p>
 <h2 data-t="selected">Selected projects</h2>
+<p class="lede section-lede" data-t="projectsIntro">Real projects I designed end to end. Open any model in 3D, rotate it and zoom in, right in your browser.</p>
 <div id="project-list"><!-- chapters --></div>
 </section>
-<section class="section" id="skills"><p class="label" data-t="tools">REMOTE COLLABORATION</p><h2 data-t="skills">Services</h2><div id="skill-list" class="skills"></div></section>
-<section class="section about" id="about"><div><p class="label" data-t="about">About</p><h2>Johan Martínez</h2><p class="lede" data-t="bio">I study Mechatronics Engineering at Universidad del Valle de México. My project work brings together mechanical design, electronics and programming, from CAD assemblies to control and prototyping.</p></div><div id="portrait"></div></section>
-<section class="section contact" id="contact"><p class="label" data-t="contact">Contact</p><h2 data-t="collab">Work with me</h2><p class="lede" data-t="contactIntro">I’m interested in remote work in CAD design, prototyping, robotics, embedded systems and automation.</p><div class="actions" id="contact-links"></div></section>
+
+<section class="section" id="process"><p class="label" data-t="processLabel">HOW WE WORK TOGETHER</p><h2 data-t="processTitle">A simple process</h2><ol id="process-list" class="process"></ol></section>
+
+<section class="section about" id="about">
+<div class="about-copy"><p class="label" data-t="about">About</p><h2>Johan Martínez</h2>
+<p class="lede" data-t="bio">I’m a mechatronics developer who has worked on both sides of a product: building prototypes from scratch, and diagnosing electronics in industrial warranty and repair labs. That second part taught me how real devices fail, and I design to avoid it.</p>
+<ul class="experience" id="experience-list"></ul>
+<p class="tools-line"><span class="label" data-t="toolsLabel">TOOLS</span> Fusion 360 · Blender · ESP32 · Arduino · Raspberry Pi · C/C++ · Python · OpenCV · YOLO · PlatformIO · JavaScript</p>
+</div>
+<figure class="intro-video"><video controls preload="none" playsinline poster="./assets/intro.webp" aria-label="Video introduction"><source src="./assets/intro.webm" type="video/webm"></video><figcaption data-t="videoCaption">30-second intro: who I am and how I work</figcaption></figure>
+</section>
+
+<section class="section contact" id="contact"><p class="label" data-t="contact">Contact</p><h2 data-t="collab">Let’s build your prototype</h2><p class="lede" data-t="contactIntro">Tell me what you want to build, which board or software you use and your deadline. I’ll reply within 24 hours with a plan and a quote.</p><div class="actions" id="contact-links"><a class="primary fiverr-link" href="https://www.fiverr.com/johan_alar" target="_blank" rel="noopener" data-t="hireFiverr">Hire me on Fiverr</a></div></section>
 </main>
-<footer class="shell footer">Johan Martínez <span data-t="footer">Mechatronics · Robotics · CAD</span></footer>
+<footer class="shell footer">Johan Martínez <span data-t="footer">Prototype developer · Firmware · CAD · Vision · Monterrey, MX</span></footer>
 <dialog id="cad-dialog" aria-labelledby="cad-caption">
   <div class="cad-viewer">
     <form method="dialog"><button autofocus data-t="closeGallery">Close</button></form>
