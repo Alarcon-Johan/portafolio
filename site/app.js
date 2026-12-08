@@ -318,7 +318,7 @@ for (const [label,href] of contactMethods) {
 
 
 // Motion layer
-const signal = document.querySelector('.hero-figure pre');
+const signal = document.querySelector('.hero-figure figcaption pre');
 if (signal) scope(signal);
 const portraitPre = document.querySelector('#intro-ascii');
 const introVideo = document.querySelector('.intro-video video');

@@ -180,7 +180,10 @@ export function tilt(nodes, max = 7) {
 
 // ---------- Text decode: characters resolve from noise ----------
 const glyphs = '!<>-_\\/[]{}—=+*^?#%@01';
+const decoded = new WeakSet();
 function decode(node) {
+  if (decoded.has(node)) return; // never run twice on the same node
+  decoded.add(node);
   const target = node.textContent;
   if (!target.trim() || reduce.matches) return;
   let frame = 0, written = '';
