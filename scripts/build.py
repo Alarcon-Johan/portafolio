@@ -19,7 +19,7 @@ for name in sorted(required):
 if output.exists():
     shutil.rmtree(output)
 output.mkdir()
-allowed = {".html", ".css", ".js", ".webp", ".png", ".jpg", ".jpeg", ".avif", ".mp4", ".webm"}
+allowed = {".html", ".css", ".js", ".json", ".webp", ".png", ".jpg", ".jpeg", ".avif", ".mp4", ".webm"}
 for source in (root / "site").rglob("*"):
     if source.is_file() and source.suffix.lower() in allowed:
         target = output / source.relative_to(root / "site")

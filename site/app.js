@@ -1,5 +1,6 @@
 import { projects } from './projects.js';
-import { profile, dfntiveMedia, spanish, ui, skills } from './content.js';
+import { asciiPlayer, asciiIcon, scope, tilt, reveal } from './fx.js';
+import { profile, dfntiveMedia, spanish, ui, services, process, experience } from './content.js';
 
 let language = 0;
 const translated = [];
@@ -27,7 +28,7 @@ for (const node of document.querySelectorAll('[data-alt]')) {
 document.querySelector('#language').addEventListener('click', event => {
   language = 1 - language;
   document.documentElement.lang = pick(['en','es']);
-  document.title = pick(['Johan Martínez — Mechatronics Portfolio','Johan Martínez — Portafolio de mecatrónica']);
+  document.title = pick(['Johan Martínez — Prototype Developer: Hardware & Software','Johan Martínez — Desarrollador de prototipos: hardware y software']);
   event.currentTarget.lang = pick(['es','en']);
   event.currentTarget.textContent = pick(['ES','EN']);
   event.currentTarget.setAttribute('aria-label', pick(['Español','English']));
@@ -43,6 +44,14 @@ function addViewer(parent, project) {
     poster.src = new URL('./assets/' + project.poster, import.meta.url);
     poster.loading = parent.id === 'featured-viewer' ? 'eager' : 'lazy';
     poster.alt = '';
+  }
+  let ascii;
+  if (project.ascii) {
+    const pre = element('pre', stage, 'ascii');
+    pre.setAttribute('aria-hidden', 'true');
+    pre.dataset.reserve = 60;
+    pre.addEventListener('asciiready', () => poster && poster.classList.add('behind'));
+    ascii = asciiPlayer(pre, new URL('./ascii/' + project.ascii, import.meta.url), 12);
   }
   const canvas = element('canvas',stage);
   canvas.hidden = true;
@@ -153,6 +162,7 @@ function addViewer(parent, project) {
       viewer = await openViewer(canvas, url, project.up);
       canvas.hidden = false;
       if (poster) poster.hidden = true;
+      if (ascii) ascii.stop();
       controls.hidden = false;
       start.hidden = true;
       status.hidden = true;
@@ -258,10 +268,31 @@ for (const project of projects) {
     }
   }
 }
-for (const [title,copy] of skills) {
-  const card = element('article', document.querySelector('#skill-list'), 'skill');
-  localize(element('h3',card),title);
-  localize(element('p',card),copy);
+const serviceList = document.querySelector('#service-list');
+for (const service of services) {
+  const card = element('article', serviceList, 'service');
+  const icon = element('pre', card, 'service-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  asciiIcon(icon, service.shape);
+  localize(element('h3', card), service.title);
+  localize(element('p', card), service.copy);
+  const list = element('ul', card);
+  for (const item of service.items) localize(element('li', list), item);
+  const order = element('a', card, 'service-link');
+  order.href = '#contact';
+  localize(order, ui.order);
+}
+const processList = document.querySelector('#process-list');
+for (const [title, copy] of process) {
+  const step = element('li', processList, 'step');
+  localize(element('h3', step), title);
+  localize(element('p', step), copy);
+}
+const experienceList = document.querySelector('#experience-list');
+for (const [title, copy] of experience) {
+  const entry = element('li', experienceList);
+  localize(element('strong', entry), title);
+  localize(element('span', entry), copy);
 }
 if (profile.portrait) {
   const portrait = element('img',document.querySelector('#portrait'));
@@ -271,15 +302,36 @@ if (profile.portrait) {
 }
 const contact = document.querySelector('#contact-links');
 const contactMethods = [
-  [ui.email, profile.email && 'mailto:' + profile.email],
   [['WhatsApp','WhatsApp'], profile.whatsapp && 'https://wa.me/' + profile.whatsapp],
+  [ui.email, profile.email && 'mailto:' + profile.email],
   [['LinkedIn','LinkedIn'], profile.linkedin],
   [['GitHub','GitHub'], profile.github]
 ];
 for (const [label,href] of contactMethods) {
   if (!href) continue;
-  const link = element('a',contact,'secondary');
+  const link = element('a',contact,contact.children.length ? 'secondary' : 'primary');
+  if (href.startsWith('http')) { link.target = '_blank'; link.rel = 'noopener'; }
   link.href = href;
   localize(link,label);
 }
-if (!contact.children.length) localize(element('p',contact), ui.pending);
+
+
+// Motion layer
+const signal = document.querySelector('.hero-figure figcaption pre');
+if (signal) scope(signal);
+const portraitPre = document.querySelector('#intro-ascii');
+const introVideo = document.querySelector('.intro-video video');
+const introPlay = document.querySelector('#intro-play');
+if (portraitPre && introVideo && introPlay) {
+  const player = asciiPlayer(portraitPre, new URL('./ascii/johan.json', import.meta.url), 10);
+  localize(introPlay.querySelector('span'), ui.playIntro);
+  introPlay.addEventListener('click', () => {
+    player.stop();
+    introPlay.hidden = true;
+    introVideo.hidden = false;
+    introVideo.play().catch(() => {});
+  });
+}
+tilt(document.querySelectorAll('.hero-figure, .service, .project .media, .callout, .step, .intro-video'));
+reveal(document.querySelectorAll('.service, .project, .step, .callout, .intro-video, .about-copy, .contact, .section-lede'), '.label, h2, h3');
+reveal(document.querySelectorAll('main > section > h2, main > section > .label'), 'h2, .label');
