@@ -1,4 +1,5 @@
 import { projects } from './projects.js';
+import { asciiPlayer, asciiIcon, scope, tilt, reveal } from './fx.js';
 import { profile, dfntiveMedia, spanish, ui, services, process, experience, fiverr } from './content.js';
 
 let language = 0;
@@ -43,6 +44,14 @@ function addViewer(parent, project) {
     poster.src = new URL('./assets/' + project.poster, import.meta.url);
     poster.loading = parent.id === 'featured-viewer' ? 'eager' : 'lazy';
     poster.alt = '';
+  }
+  let ascii;
+  if (project.ascii) {
+    const pre = element('pre', stage, 'ascii');
+    pre.setAttribute('aria-hidden', 'true');
+    pre.dataset.reserve = 60;
+    pre.addEventListener('asciiready', () => poster && poster.classList.add('behind'));
+    ascii = asciiPlayer(pre, new URL('./ascii/' + project.ascii, import.meta.url), 12);
   }
   const canvas = element('canvas',stage);
   canvas.hidden = true;
@@ -153,6 +162,7 @@ function addViewer(parent, project) {
       viewer = await openViewer(canvas, url, project.up);
       canvas.hidden = false;
       if (poster) poster.hidden = true;
+      if (ascii) ascii.stop();
       controls.hidden = false;
       start.hidden = true;
       status.hidden = true;
@@ -261,8 +271,9 @@ for (const project of projects) {
 const serviceList = document.querySelector('#service-list');
 for (const service of services) {
   const card = element('article', serviceList, 'service');
-  element('span', card, 'service-icon').textContent = service.icon;
-  card.lastChild.setAttribute('aria-hidden', 'true');
+  const icon = element('pre', card, 'service-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  asciiIcon(icon, service.shape);
   localize(element('h3', card), service.title);
   localize(element('p', card), service.copy);
   const list = element('ul', card);
@@ -305,3 +316,23 @@ for (const [label,href] of contactMethods) {
   localize(link,label);
 }
 
+
+// Motion layer
+const signal = document.querySelector('.hero-figure pre');
+if (signal) scope(signal);
+const portraitPre = document.querySelector('#intro-ascii');
+const introVideo = document.querySelector('.intro-video video');
+const introPlay = document.querySelector('#intro-play');
+if (portraitPre && introVideo && introPlay) {
+  const player = asciiPlayer(portraitPre, new URL('./ascii/johan.json', import.meta.url), 10);
+  localize(introPlay.querySelector('span'), ui.playIntro);
+  introPlay.addEventListener('click', () => {
+    player.stop();
+    introPlay.hidden = true;
+    introVideo.hidden = false;
+    introVideo.play().catch(() => {});
+  });
+}
+tilt(document.querySelectorAll('.hero-figure, .service, .project .media, .callout, .step, .intro-video'));
+reveal(document.querySelectorAll('.service, .project, .step, .callout, .intro-video, .about-copy, .contact, .section-lede'), '.label, h2, h3');
+reveal(document.querySelectorAll('main > section > h2, main > section > .label'), 'h2, .label');

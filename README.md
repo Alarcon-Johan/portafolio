@@ -57,6 +57,13 @@ dist/                 Generated output; not committed to Git
 
 Keep model filenames consistent with `site/projects.json` and `scripts/build.py`. The build validates that all four required GLB files are present.
 
+## ASCII animations
+
+The glowing turntables in each project card and the portrait in *About* are pre-rendered frames in `site/ascii/*.json`, played by `site/fx.js` only while visible (paused with reduced motion).
+
+- Models: `pip install trimesh` then `python3 scripts/ascii_turntable.py public/models/QDD1_web.glb site/ascii/qdd.json 72 44 60` (add `z` as the last argument for Z-up models).
+- Portrait: `scripts/ascii_portrait.py` (needs `rembg`) reads PNG frames from `/tmp/f/pf/`, extracted from the intro video with ffmpeg.
+
 ## Deployment
 
 The site is published with GitHub Pages. After pushing changes to `main`, open **Actions → GitHub Pages → Run workflow** and select `main`. The workflow builds the site and deploys the contents of `dist/`.

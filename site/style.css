@@ -193,3 +193,48 @@ body:has(#cad-dialog[open]){overflow:hidden}
 .intro-video figcaption{margin-top:10px;color:var(--muted);font-size:.9rem}
 .contact .primary{font-size:1.05rem}
 @media(max-width:760px){.header{position:static}.about{grid-template-columns:1fr}.callout{flex-direction:column;align-items:flex-start}.header-actions{margin-left:auto}}
+
+/* ASCII layer: pre-rendered turntables and portrait, glowing like a phosphor display. */
+.ascii{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;color:var(--accent);
+ font:normal 6px/1 ui-monospace,'DejaVu Sans Mono',Menlo,monospace;
+ white-space:pre;text-shadow:0 0 6px #efc3a299,0 0 1px var(--accent);opacity:0;transition:opacity .6s;pointer-events:none;user-select:none}
+.ascii.ready{opacity:1}
+.stage .ascii{inset:0 0 60px 0}
+.stage img.behind{opacity:0;transition:opacity .6s}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 4px);mix-blend-mode:multiply;opacity:.55}
+.hero-figure pre{font-size:.9rem}
+
+/* Service icons become tiny live ASCII scenes. */
+.service-icon{display:block;width:auto;height:auto;margin:0 0 16px;padding:8px 10px;border:1px solid #60504a;background:#0f0f11;border-radius:3px;
+ font:normal 11px/1.05 ui-monospace,'DejaVu Sans Mono',monospace;color:var(--accent);text-shadow:0 0 5px #efc3a280;white-space:pre;overflow:hidden;align-self:flex-start}
+
+/* Pointer-driven 3D tilt with a soft glare. */
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .2s;transform-style:preserve-3d;will-change:transform;position:relative}
+.tilt::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;opacity:0;transition:opacity .3s;
+ background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),#ffe3c81a,transparent 45%)}
+.tilt:hover::before{opacity:1}
+.service.tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.service.tilt h3,.service.tilt .service-icon{transform:translateZ(28px)}
+
+/* Reveal on scroll. */
+.reveal{opacity:0;transform:translateY(26px) perspective(900px) rotateX(8deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.25,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.tilt.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.services .reveal:nth-child(2),.process .reveal:nth-child(2){transition-delay:.08s}
+.services .reveal:nth-child(3),.process .reveal:nth-child(3){transition-delay:.16s}
+.services .reveal:nth-child(4),.process .reveal:nth-child(4){transition-delay:.24s}
+
+/* Hero headline caret and floating figure. */
+.hero h1::after{content:"";display:inline-block;width:.07em;height:.78em;margin-left:.1em;background:var(--accent);vertical-align:-.04em;animation:caret 1.1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.hero-figure{animation:enter .7s .08s ease-out both,float 7s 1s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 -10px}}
+
+/* About: ASCII portrait that turns into the real video. */
+.intro-frame{position:relative;aspect-ratio:5/4;border:1px solid var(--line);border-radius:3px;background:radial-gradient(ellipse at 50% 40%,#2a2522,#111113 70%);overflow:hidden}
+.intro-frame .ascii{inset:0}
+.intro-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0004 3px 4px)}
+#intro-play{position:absolute;left:16px;bottom:16px;z-index:3;gap:8px}
+.intro-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4}
+
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.tilt{transform:none!important}.hero h1::after,.hero-figure{animation:none}}

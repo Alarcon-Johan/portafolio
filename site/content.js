@@ -41,22 +41,23 @@ export const ui = {
   spin:['Auto-rotate','Giro automático'], pause:['Pause rotation','Pausar giro'],
   pending:['Contact details will be added before launch.','Los datos de contacto se añadirán antes de publicar.'],
   order:['Order on Fiverr','Pedir en Fiverr'], includes:['Includes','Incluye'],
+  playIntro:['Play intro','Ver presentación'], ascii:['ASCII preview','Vista ASCII'],
   email:['Email','Correo'], media:['Project media','Material del proyecto']
 };
 
 export const fiverr = 'https://www.fiverr.com/johan_alar';
 
 export const services = [
-  {icon:'⎓', title:['ESP32 & Arduino firmware','Firmware para ESP32 y Arduino'],
+  {icon:'⎓', shape:'signal', title:['ESP32 & Arduino firmware','Firmware para ESP32 y Arduino'],
    copy:['Firmware that runs reliably on real hardware: sensors, motors, displays, Wi-Fi, Bluetooth and MQTT.','Firmware que funciona de verdad en el hardware: sensores, motores, pantallas, Wi-Fi, Bluetooth y MQTT.'],
    items:[['New firmware from your idea or spec','Firmware nuevo a partir de tu idea o especificación'],['Fixing AI-generated or inherited code','Arreglo de código hecho con IA o heredado'],['Arduino IDE or PlatformIO, commented code','Arduino IDE o PlatformIO, código comentado'],['Wiring diagram and test notes','Diagrama de conexiones y notas de prueba']]},
-  {icon:'⚙', title:['Fusion 360 enclosures & parts','Carcasas y piezas en Fusion 360'],
+  {icon:'⚙', shape:'cube', title:['Fusion 360 enclosures & parts','Carcasas y piezas en Fusion 360'],
    copy:['Enclosures and functional parts designed around your electronics and ready to 3D print or manufacture.','Carcasas y piezas funcionales diseñadas alrededor de tu electrónica, listas para imprimir en 3D o fabricar.'],
    items:[['Enclosures for ESP32, Raspberry Pi and custom PCBs','Carcasas para ESP32, Raspberry Pi y PCBs propias'],['Mounts, brackets, gears and mechanisms','Soportes, bases, engranes y mecanismos'],['Tolerances tested on real prints','Tolerancias probadas en impresiones reales'],['STEP, STL and Fusion 360 source files','Archivos STEP, STL y fuente de Fusion 360']]},
-  {icon:'◎', title:['Computer vision & synthetic data','Visión artificial y datos sintéticos'],
+  {icon:'◎', shape:'eye', title:['Computer vision & synthetic data','Visión artificial y datos sintéticos'],
    copy:['Detection, counting and tracking with Python and OpenCV, from a quick proof of concept to an edge device.','Detección, conteo y seguimiento con Python y OpenCV, desde una prueba de concepto rápida hasta un dispositivo en el borde.'],
    items:[['Object detection with YOLO-style models','Detección de objetos con modelos tipo YOLO'],['Labeled synthetic datasets rendered in Blender','Datasets sintéticos etiquetados renderizados en Blender'],['Raspberry Pi and camera integration','Integración con Raspberry Pi y cámara'],['Clean Python code you can extend','Código Python limpio que puedes ampliar']]},
-  {icon:'▣', title:['3D product animations','Animaciones 3D de producto'],
+  {icon:'▣', shape:'torus', title:['3D product animations','Animaciones 3D de producto'],
    copy:['Renders and short animations that explain how your product or mechanism works, for Kickstarter, sales or training.','Renders y animaciones cortas que explican cómo funciona tu producto o mecanismo, para Kickstarter, ventas o capacitación.'],
    items:[['Exploded views and assembly sequences','Vistas explosionadas y secuencias de ensamble'],['Built from your CAD files','Hechas a partir de tus archivos CAD'],['Vertical and horizontal formats','Formatos vertical y horizontal'],['Blender and Fusion 360','Blender y Fusion 360']]}
 ];

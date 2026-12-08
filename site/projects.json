@@ -3,6 +3,7 @@
     "id": "dfntive",
     "poster": "defenitive.webp",
     "model": "DEFENITIVE_web.glb",
+    "ascii": "dfntive.json",
     "title": [
       "DFNTIVE — Vision-Guided Bionic Hand",
       "DFNTIVE — Mano biónica guiada por visión"
@@ -46,6 +47,7 @@
     "id": "hugh",
     "poster": "hugh.webp",
     "model": "HUGH6_web.glb",
+    "ascii": "hugh.json",
     "up": "z",
     "title": [
       "HUGH — Robotic Hand CAD Design",
@@ -91,6 +93,7 @@
     "id": "nopal",
     "poster": "nopal.webp",
     "model": "Maquina_web.glb",
+    "ascii": "nopal.json",
     "title": [
       "Automated Nopal Processing Machine",
       "Máquina automatizada para procesar nopales"
@@ -138,6 +141,7 @@
     "id": "qdd",
     "poster": "qdd.webp",
     "model": "QDD1_web.glb",
+    "ascii": "qdd.json",
     "title": [
       "QDD1 — Robotic Actuator Concept",
       "QDD1 — Concepto de actuador robótico"
