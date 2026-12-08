@@ -11,7 +11,7 @@ export const dfntiveMedia = {image: '', video: ''};
 export const spanish = {
   closeGallery:'Cerrar', previousImage:'Anterior', nextImage:'Siguiente',
   skip:'Saltar al contenido', projects:'Proyectos', skills:'Servicios', about:'Sobre mí', contact:'Contacto', processNav:'Proceso',
-  hire:'Contrátame', hireFiverr:'Contrátame en Fiverr', quote:'Cotización gratis', work:'Ver mis proyectos',
+  hire:'Contrátame', quote:'Cotización gratis', work:'Ver mis proyectos',
   heroLabel:'DESARROLLADOR DE PROTOTIPOS · HARDWARE + SOFTWARE', headline:'De la idea a un\nprototipo que funciona',
   intro:'Soy Johan, desarrollador mecatrónico en Monterrey, México. Diseño la carcasa, escribo el firmware y hago el software de visión, para que tu proyecto no ande brincando entre tres freelancers.',
   embedded:'Firmware ESP32 y Arduino', mechanical:'CAD en Fusion 360', vision:'Visión artificial', animation:'Animación 3D de producto',
@@ -40,12 +40,10 @@ export const ui = {
   hint:['Drag to orbit. Shift-drag or right-drag to pan. Scroll to zoom. On touch, use two fingers to pan and pinch to zoom. Keyboard: arrows rotate, Shift + arrows pan, +/− zoom, Home resets.','Arrastra para girar. Usa Mayús o el botón derecho al arrastrar para desplazar. La rueda acerca y aleja. En pantalla táctil, desplaza con dos dedos o pellizca para ajustar el zoom. Teclado: flechas para girar, Mayús + flechas para desplazar, +/− para zoom e Inicio para restablecer.'],
   spin:['Auto-rotate','Giro automático'], pause:['Pause rotation','Pausar giro'],
   pending:['Contact details will be added before launch.','Los datos de contacto se añadirán antes de publicar.'],
-  order:['Order on Fiverr','Pedir en Fiverr'], includes:['Includes','Incluye'],
+  order:['Ask for a quote','Pedir cotización'], includes:['Includes','Incluye'],
   playIntro:['Play intro','Ver presentación'], ascii:['ASCII preview','Vista ASCII'],
   email:['Email','Correo'], media:['Project media','Material del proyecto']
 };
-
-export const fiverr = 'https://www.fiverr.com/johan_alar';
 
 export const services = [
   {icon:'⎓', shape:'signal', title:['ESP32 & Arduino firmware','Firmware para ESP32 y Arduino'],

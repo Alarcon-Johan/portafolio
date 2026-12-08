@@ -1,6 +1,6 @@
 import { projects } from './projects.js';
 import { asciiPlayer, asciiIcon, scope, tilt, reveal } from './fx.js';
-import { profile, dfntiveMedia, spanish, ui, services, process, experience, fiverr } from './content.js';
+import { profile, dfntiveMedia, spanish, ui, services, process, experience } from './content.js';
 
 let language = 0;
 const translated = [];
@@ -279,9 +279,7 @@ for (const service of services) {
   const list = element('ul', card);
   for (const item of service.items) localize(element('li', list), item);
   const order = element('a', card, 'service-link');
-  order.href = fiverr;
-  order.target = '_blank';
-  order.rel = 'noopener';
+  order.href = '#contact';
   localize(order, ui.order);
 }
 const processList = document.querySelector('#process-list');
@@ -311,7 +309,8 @@ const contactMethods = [
 ];
 for (const [label,href] of contactMethods) {
   if (!href) continue;
-  const link = element('a',contact,'secondary');
+  const link = element('a',contact,contact.children.length ? 'secondary' : 'primary');
+  if (href.startsWith('http')) { link.target = '_blank'; link.rel = 'noopener'; }
   link.href = href;
   localize(link,label);
 }
