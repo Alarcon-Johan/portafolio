@@ -51,13 +51,41 @@ grid.innerHTML = productos.map(p => `
     ${buy(p)}
   </article>`).join('');
 
+// En celular: solo 6 piezas al inicio, con botón para ver todas.
+const moreBtn = document.getElementById('more-btn');
+const narrow = matchMedia('(max-width: 760px)').matches;
+let showAll = !narrow;
+const applyLimit = () => {
+  let n = 0;
+  grid.querySelectorAll('.card').forEach(c => {
+    if (c.dataset.filtered === '1') { c.hidden = true; return; }
+    n++; c.hidden = !showAll && n > 6;
+  });
+  moreBtn.hidden = showAll || n <= 6;
+  moreBtn.textContent = `Ver todas las piezas (${n})`;
+};
+moreBtn.addEventListener('click', () => { showAll = true; applyLimit(); });
+
 filters.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   const cat = b.dataset.cat;
-  grid.querySelectorAll('.card').forEach(c => { c.hidden = cat !== 'Todo' && c.dataset.cat !== cat; });
+  grid.querySelectorAll('.card').forEach(c => { c.dataset.filtered = cat !== 'Todo' && c.dataset.cat !== cat ? '1' : ''; });
+  applyLimit();
 });
+
+applyLimit();
+// Si alguien llega a una pieza por link (#servo-mg995), muéstrala aunque esté oculta.
+const reveal = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('card') && t.hidden) { showAll = true; applyLimit(); t.scrollIntoView(); } };
+addEventListener('hashchange', reveal); reveal();
+
+// ---------- Barra inferior: marca la sección visible ----------
+const tabs = [...document.querySelectorAll('.tabbar a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) tabs.forEach(a => a.classList.toggle('on', a.dataset.s === en.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+tabs.forEach(a => { const sec = document.getElementById(a.dataset.s); if (sec) io.observe(sec); });
 
 // ---------- Kits ----------
 const kitList = document.getElementById('kit-list');

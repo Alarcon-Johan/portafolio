@@ -57,6 +57,18 @@
     </div>
   </section>
 
+  <section class="quick" aria-label="¿Qué buscas?">
+    <p class="prompt">&gt; ¿qué buscas?</p>
+    <div class="quick-grid">
+      <a href="#kits"><b>[ ] Todo para el dedo</b><span>La lista exacta de lo que uso</span></a>
+      <a href="#electronica"><b>⎓ Piezas</b><span>Arduino, servos, energía…</span></a>
+      <a href="#plano"><b>✋ Plano de la mano</b><span>Dónde va cada pieza</span></a>
+      <a href="#arduino"><b>▣ ¿Cómo funciona el Arduino?</b><span>Los pines, en 3D</span></a>
+      <a href="#codigo"><b>&lt;/&gt; Código</b><span>Ejemplos que ves funcionar</span></a>
+      <a href="#comunidad"><b>@ Comunidad</b><span>Los que más aportan</span></a>
+    </div>
+  </section>
+
   <section id="electronica" class="block">
     <div class="block-head">
       <p class="prompt">&gt; ls electronica/</p>
@@ -64,6 +76,7 @@
     </div>
     <div class="filters" role="toolbar" aria-label="Filtrar por categoría"></div>
     <div class="grid" id="grid"></div>
+    <button type="button" class="btn more-btn" id="more-btn" hidden>Ver todas las piezas</button>
   </section>
 
   <section id="plano" class="block">
@@ -234,6 +247,14 @@
   </section>
 </main>
 
+<nav class="tabbar" aria-label="Secciones">
+  <a href="#electronica" data-s="electronica"><i>⎓</i>piezas</a>
+  <a href="#plano" data-s="plano"><i>✋</i>plano</a>
+  <a href="#arduino" data-s="arduino"><i>▣</i>arduino</a>
+  <a href="#codigo" data-s="codigo"><i>&lt;/&gt;</i>código</a>
+  <a href="#kits" data-s="kits"><i>[ ]</i>kits</a>
+  <a href="#comunidad" data-s="comunidad"><i>@</i>comunidad</a>
+</nav>
 <footer class="foot">
   <p><strong>¿Cómo se sostiene esto?</strong> Los links de esta página son de afiliado de Mercado Libre: si compras con ellos, el canal recibe una comisión sin costo extra para ti, y se usa para comprar piezas y seguir haciendo el proyecto gratis. Solo pongo piezas que uso o que recomendaría a un amigo. Los precios y la disponibilidad los pone cada vendedor.</p>
   <p>Proyecto educativo; no es un dispositivo médico.</p>
