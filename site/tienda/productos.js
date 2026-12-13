@@ -25,8 +25,7 @@ export const productos = [
     que: "La placa con la que empieza casi todo: lee botones y sensores y mueve servos.",
     porque: "Es la que uso en la serie: tiene pines grandes, mil tutoriales y aguanta errores de principiante.",
     tip: "Pide la que trae cable USB. La versión CH340 funciona igual y cuesta menos.",
-    link: ml("arduino uno r3 cable usb"),
-    pendiente: true,
+    link: "https://meli.la/1cY4GX5",
   },
   {
     id: "arduino-nano",
