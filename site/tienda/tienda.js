@@ -22,7 +22,7 @@ const icons = {
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byId = Object.fromEntries(productos.map(p => [p.id, p]));
-const buy = (p, label = 'Ver en Mercado Libre') =>
+const buy = (p, label = '¡Lo quiero!') =>
   `<a class="btn solid buy" href="${esc(p.link)}" target="_blank" rel="sponsored nofollow noopener">${label} <span aria-hidden="true">↗</span></a>`;
 
 // ?admin en la URL muestra qué links siguen siendo temporales (solo para ti).
@@ -72,8 +72,8 @@ kitList.innerHTML = kits.map(k => {
     </header>
     ${k.listo ? `
     <ol class="checklist">
-      ${items.map(p => `<li><span class="box" aria-hidden="true">[ ]</span><a href="#${esc(p.id)}" class="name">${esc(p.nombre)}</a>${buy(p, 'Comprar')}</li>`).join('')}
-      ${(k.opcionales || []).map(id => byId[id]).filter(Boolean).map(p => `<li class="opt"><span class="box" aria-hidden="true">[?]</span><a href="#${esc(p.id)}" class="name">${esc(p.nombre)} <span class="dim">opcional</span></a>${buy(p, 'Comprar')}</li>`).join('')}
+      ${items.map(p => `<li><span class="box" aria-hidden="true">[ ]</span><a href="#${esc(p.id)}" class="name">${esc(p.nombre)}</a>${buy(p)}</li>`).join('')}
+      ${(k.opcionales || []).map(id => byId[id]).filter(Boolean).map(p => `<li class="opt"><span class="box" aria-hidden="true">[?]</span><a href="#${esc(p.id)}" class="name">${esc(p.nombre)} <span class="dim">opcional</span></a>${buy(p)}</li>`).join('')}
       ${k.extra.map(x => `<li class="home"><span class="box" aria-hidden="true">[✓]</span><span class="name">${esc(x)}</span><span class="dim">de casa</span></li>`).join('')}
     </ol>
     <button type="button" class="btn copy" data-kit="${esc(k.id)}">Copiar lista</button>` :
@@ -100,7 +100,7 @@ const showZone = zona => {
   map.querySelectorAll('.zone').forEach(g => g.classList.toggle('on', g.dataset.zona === zona));
   const items = z.items.map(id => byId[id]).filter(Boolean);
   info.innerHTML = `<p class="prompt">&gt; ${esc(z.zona)}</p><h3>${esc(z.titulo)}</h3><p class="sub">${esc(z.texto)}</p>
-    <ul class="plano-items">${items.map(p => `<li><a href="#${esc(p.id)}" class="name">${esc(p.nombre)}</a>${buy(p, 'Comprar')}</li>`).join('')}</ul>`;
+    <ul class="plano-items">${items.map(p => `<li><a href="#${esc(p.id)}" class="name">${esc(p.nombre)}</a>${buy(p)}</li>`).join('')}</ul>`;
 };
 map.addEventListener('click', e => { const g = e.target.closest('.zone'); if (g) showZone(g.dataset.zona); });
 map.addEventListener('keydown', e => { const g = e.target.closest('.zone'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showZone(g.dataset.zona); } });

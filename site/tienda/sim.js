@@ -7,6 +7,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const tabs = $('#code-tabs'), codeEl = $('#code-lines'), idea = $('#code-idea');
 const readout = $('#sim-readout'), controls = $('#sim-controls');
+const tagDedo = $('#tag-dedo'), tagLine = $('#tag-dedo-line');
 const horn = $('#sim-horn'), finger = [...document.querySelectorAll('#sim-finger .ph')], tendon = $('#sim-tendon');
 
 let ex, lines = [], st, timer = 0, last = 0;
@@ -25,16 +26,91 @@ function draw(angle) {
     ph.setAttribute('x1', x); ph.setAttribute('y1', y); ph.setAttribute('x2', nx); ph.setAttribute('y2', ny);
     x = nx; y = ny; pts.push([x, y]);
   });
+  // Etiqueta "dedo" que sigue a la falange del medio.
+  const [mx, my] = pts[2];
+  tagDedo.setAttribute('x', mx - 40); tagDedo.setAttribute('y', my + 4);
+  tagLine.setAttribute('x1', mx - 22); tagLine.setAttribute('y1', my); tagLine.setAttribute('x2', mx - 10); tagLine.setAttribute('y2', my);
   // Tendón: del brazo del servo, por la palma, hasta la punta.
   const ha = -angle * Math.PI / 180, hx = 96 + 34 * Math.cos(ha), hy = 196 + 34 * Math.sin(ha);
   tendon.setAttribute('points', [[hx, hy], [250, 196], ...pts.map(([px, py]) => [px - 6, py])].map(p => p.join(',')).join(' '));
 }
 
 // ---------- Código ----------
+const KW = /^(void|for|if|else|return|while|true|false)$/, TY = /^(int|bool|float|long|byte|Servo)$/;
+const TOK = /(\/\/.*$)|(#\w+)|(<[\w.]+>)|("[^"]*")|(\b\d+\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)|([^A-Za-z_\d"\/#<]+|.)/g;
+function hl(line) {
+  return line.replace(TOK, (m, c, pp, inc, str, num, fn, word) => {
+    if (c) return `<span class="tk-c">${esc(c)}</span>`;
+    if (pp) return `<span class="tk-p">${esc(pp)}</span>`;
+    if (inc) return `<span class="tk-s">${esc(inc)}</span>`;
+    if (str) return `<span class="tk-s">${esc(str)}</span>`;
+    if (num) return `<span class="tk-n">${num}</span>`;
+    if (fn) return KW.test(fn) ? `<span class="tk-k">${fn}</span>` : `<span class="tk-f">${fn}</span>`;
+    if (word) return KW.test(word) ? `<span class="tk-k">${word}</span>` : TY.test(word) ? `<span class="tk-t">${word}</span>` : esc(word);
+    return esc(m);
+  });
+}
 function renderCode() {
   lines = ex.codigo.split('\n');
-  codeEl.innerHTML = lines.map((l, i) => `<span class="ln" data-i="${i}"><i>${i + 1}</i>${esc(l) || ' '}</span>`).join('');
+  codeEl.innerHTML = lines.map((l, i) => `<span class="ln" data-i="${i}"><i>${i + 1}</i>${hl(l) || ' '}</span>`).join('');
+  renderDiagram();
 }
+
+// ---------- Diagrama de conexiones ----------
+let mode = 'dibujo';
+const diag = $('#diagram'), note = $('#diagram-note');
+const PINS = { '5V': 46, 'GND': 76, '9': 106, 'A0': 136, '2': 166 };
+const BUS = { '5V': 150, 'GND': 164, '9': 178, 'A0': 192, '2': 206 };
+const COL = { '5V': '#ff5a5a', 'GND': '#9aa4ad', '9': '#ffa657', 'A0': '#ffd27a', '2': '#7ee787' };
+const PARTS = {
+  servo: { y: 40, h: 62, terms: [['5V', 54, '+ rojo'], ['GND', 70, '− café'], ['9', 86, 'señal']] },
+  pot:   { y: 112, h: 62, terms: [['5V', 126, ''], ['A0', 142, ''], ['GND', 158, '']] },
+  boton: { y: 184, h: 44, terms: [['2', 196, ''], ['GND', 214, '']] },
+};
+function partArt(id, p, sym) {
+  const cx = 300, y = p.y, mid = y + p.h / 2;
+  if (id === 'servo') return sym
+    ? `<circle cx="${cx}" cy="${mid}" r="22" fill="none" stroke="#e6edf3" stroke-width="2"/><text x="${cx}" y="${mid + 5}" class="t-b" text-anchor="middle" font-size="16">M</text><path d="M262 54H278M262 70H278M262 86H278" stroke="#e6edf3"/><text x="${cx}" y="${y + p.h + 10}" text-anchor="middle">servo</text>`
+    : `<rect x="268" y="${y + 6}" width="70" height="${p.h - 12}" rx="5" fill="#123a66" stroke="#4ea3ff"/><rect x="${cx + 4}" y="${y - 2}" width="8" height="12" fill="#e6edf3"/><rect x="${cx - 14}" y="${y - 6}" width="44" height="7" rx="3" fill="#e6edf3"/><text x="${cx + 3}" y="${mid + 6}" text-anchor="middle" class="t-b">SERVO</text>`;
+  if (id === 'pot') return sym
+    ? `<path d="M262 126H${cx}V130l-6 3 12 4-12 4 12 4-6 3V158H262" fill="none" stroke="#e6edf3" stroke-width="2"/><path d="M262 142H288" stroke="#e6edf3" stroke-width="2"/><path d="M282 138l6 4-6 4" fill="#e6edf3"/><text x="${cx + 14}" y="146">10kΩ</text>`
+    : `<circle cx="${cx + 8}" cy="${mid}" r="22" fill="#2b2b2b" stroke="#9aa4ad"/><circle cx="${cx + 8}" cy="${mid}" r="9" fill="#d9d9d9"/><path d="M${cx + 8} ${mid}l0-9" stroke="#333" stroke-width="3"/><path d="M262 126H284M262 142H284M262 158H284" stroke="#9aa4ad" stroke-width="3"/><text x="${cx + 8}" y="${y + p.h + 8}" text-anchor="middle">potenciómetro</text>`;
+  if (id === 'boton') return sym
+    ? `<path d="M262 196H284M262 214H284M284 196V200M284 214V210" stroke="#e6edf3" stroke-width="2" fill="none"/><path d="M284 200l14 6" stroke="#e6edf3" stroke-width="2"/><circle cx="284" cy="200" r="2" fill="#e6edf3"/><circle cx="284" cy="210" r="2" fill="#e6edf3"/><text x="${cx + 12}" y="210">botón</text>`
+    : `<rect x="276" y="${y + 4}" width="40" height="36" rx="4" fill="#1b1b1b" stroke="#9aa4ad"/><circle cx="296" cy="${mid}" r="10" fill="#ff5a5a"/><path d="M262 196H276M262 214H276" stroke="#9aa4ad" stroke-width="3"/><text x="330" y="${mid + 4}">botón</text>`;
+}
+function renderDiagram() {
+  const sym = mode === 'simbolos';
+  const parts = ex.circuito || ['servo'];
+  const used = new Set();
+  let wires = '', arts = '';
+  parts.forEach(id => {
+    const p = PARTS[id];
+    arts += partArt(id, p, sym);
+    p.terms.forEach(([net, ty, lab]) => {
+      used.add(net);
+      const py = PINS[net], bx = BUS[net], c = sym ? '#e6edf3' : COL[net];
+      wires += `<polyline points="120,${py} ${bx},${py} ${bx},${ty} 262,${ty}" fill="none" stroke="${c}" stroke-width="${sym ? 1.6 : 3}" stroke-linejoin="round"/>`;
+      if (lab && !sym) wires += `<text x="214" y="${ty - 3}" font-size="9" fill="${c}">${lab}</text>`;
+    });
+  });
+  const board = sym
+    ? `<rect x="20" y="24" width="100" height="160" fill="none" stroke="#e6edf3" stroke-width="2"/><text x="70" y="104" text-anchor="middle" class="t-b">ARDUINO</text>`
+    : `<rect x="14" y="20" width="106" height="170" rx="8" fill="#0d5c8c" stroke="#4ea3ff"/><rect x="28" y="34" width="30" height="22" fill="#9aa4ad"/><rect x="40" y="120" width="40" height="40" fill="#111" /><text x="60" y="176" text-anchor="middle" fill="#cfe7ff" font-size="9">UNO</text>`;
+  const pins = Object.entries(PINS).map(([n, y]) =>
+    `<rect x="${sym ? 117 : 112}" y="${y - 4}" width="8" height="8" fill="${used.has(n) ? (sym ? '#e6edf3' : COL[n]) : '#3a4a55'}"/><text x="${sym ? 112 : 106}" y="${y + 4}" text-anchor="end" class="${used.has(n) ? 't-b' : ''}">${n}</text>`).join('');
+  const gnd = sym && used.has('GND') ? `<path d="M164 230v-8M156 230h16M159 234h10M162 238h4" stroke="#e6edf3" stroke-width="1.6"/><path d="M164 222V${Math.max(...parts.flatMap(id => PARTS[id].terms.filter(t => t[0] === 'GND').map(t => t[1])))}" stroke="#e6edf3" stroke-width="1.6"/>` : '';
+  diag.innerHTML = board + pins + wires + arts + gnd;
+  note.textContent = parts.includes('servo')
+    ? 'Servo: café/negro = GND, rojo = 5V, naranja/amarillo = señal. Con un MG995 usa fuente de 5 V aparte y une su GND con el del Arduino.'
+    : '';
+}
+document.querySelector('.seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mode = b.dataset.mode;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderDiagram();
+});
 const lineOf = key => lines.findIndex(l => l.includes(key));
 function mark(key) {
   const i = typeof key === 'number' ? key : lineOf(key);

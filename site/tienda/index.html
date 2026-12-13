@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./tienda.css">
 <script type="module" src="./tienda.js"></script>
 <script type="module" src="./sim.js"></script>
+<script type="module" src="./arduino.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -22,6 +23,7 @@
   <nav aria-label="Secciones">
     <a href="#electronica">electrónica</a>
     <a href="#plano">plano</a>
+    <a href="#arduino">arduino</a>
     <a href="#codigo">código</a>
     <a href="#kits">kits</a>
     <a href="https://www.instagram.com/johan_labs/" target="_blank" rel="noopener">instagram</a>
@@ -90,6 +92,49 @@
     </div>
   </section>
 
+  <section id="arduino" class="block">
+    <div class="block-head">
+      <p class="prompt">&gt; man arduino</p>
+      <h2>¿Qué es eso de los pines?</h2>
+      <p class="sub">Toca una parte del Arduino y mira qué hace.</p>
+    </div>
+    <div class="ard-grid">
+      <div class="ard-stage">
+        <div class="ard-3d">
+          <div class="ard-board" id="ard-board">
+            <div class="part3d usb" data-g="usb"><i></i></div>
+            <div class="part3d jack" data-g="pwr"></div>
+            <div class="part3d chip" data-g="cpu"><span>ATMEGA328P</span></div>
+            <div class="part3d xtal"></div>
+            <div class="hdr hdr-top"></div><div class="hdr hdr-bot"></div>
+            <span class="silk logo">UNO</span>
+            <span class="silk s-dig">DIGITAL (PWM ~)</span>
+            <span class="silk s-pwr">POWER</span>
+            <span class="silk s-ana">ANALOG IN</span>
+          </div>
+        </div>
+        <div class="ard-legend" id="ard-legend" role="toolbar" aria-label="Partes del Arduino">
+          <button type="button" data-g="dig">digitales</button><button type="button" data-g="pwm">~ PWM</button><button type="button" data-g="ana">analógicos</button><button type="button" data-g="pwr">5V / GND</button><button type="button" data-g="cpu">cerebro</button><button type="button" data-g="usb">USB</button>
+        </div>
+      </div>
+      <div class="ard-side">
+        <div id="ard-info" aria-live="polite"></div>
+        <svg id="ard-scene" viewBox="0 0 300 170" role="img" aria-label="Animación: un pin del Arduino prendiendo un LED">
+          <rect x="10" y="60" width="64" height="40" rx="6" class="sc-pinbox"/><text x="42" y="85" id="sc-pin" class="sc-t">pin 13</text>
+          <path id="sc-wire" d="M74 80H150V40H210M236 40H270V140H42V100" class="sc-wire"/>
+          <rect x="150" y="32" width="26" height="14" rx="3" class="sc-res"/><text x="163" y="26" class="sc-s">220Ω</text>
+          <circle cx="222" cy="40" r="22" id="sc-glow" class="sc-glow"/>
+          <circle cx="222" cy="40" r="11" id="sc-led" class="sc-led"/><text x="222" y="72" class="sc-s">LED</text>
+          <text x="156" y="156" class="sc-s">GND</text>
+          <g class="only-pwm"><rect x="40" y="112" width="220" height="36" fill="#071012"/><path id="sc-wave" class="sc-wave" transform="translate(40 112)"/></g>
+          <g class="only-ana"><rect x="40" y="120" width="220" height="14" rx="7" class="sc-track"/><rect id="sc-meter" x="40" y="120" width="110" height="14" rx="7" class="sc-meter"/></g>
+        </svg>
+        <p class="readout" id="sc-volt"></p>
+        <div id="ard-ctl"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="codigo" class="block">
     <div class="block-head">
       <p class="prompt">&gt; arduino --simular</p>
@@ -107,7 +152,7 @@
         <svg id="sim" viewBox="0 0 360 260" role="img" aria-label="Simulación: servo jalando el tendón de un dedo">
           <rect width="360" height="260" fill="url(#grid2)"/>
           <defs><pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#12302c"/></pattern></defs>
-          <text x="96" y="238" class="lbl">servo · pin 9</text>
+          <text x="96" y="238" class="tag" style="fill:#4ea3ff">SERVO · pin 9</text>
           <rect x="56" y="178" width="80" height="36" rx="4" class="body"/>
           <circle cx="96" cy="196" r="7" class="hub"/>
           <g id="sim-horn"><rect x="96" y="191" width="40" height="10" rx="5" class="horn"/></g>
@@ -115,9 +160,20 @@
           <text x="250" y="252" class="lbl">palma</text>
           <polyline id="sim-tendon" class="tendon" points=""/>
           <g id="sim-finger"><line class="ph"/><line class="ph"/><line class="ph"/></g>
+          <line id="tag-dedo-line" class="tag-line"/><text id="tag-dedo" class="tag">DEDO</text>
+          <text x="176" y="222" class="tag" style="fill:#ffd27a">tendón (hilo)</text>
+          
         </svg>
         <p class="readout" id="sim-readout"></p>
         <div id="sim-controls"></div>
+      </div>
+      <div class="diagram">
+        <div class="diagram-head">
+          <h3>¿Cómo se conecta?</h3>
+          <div class="seg" role="group" aria-label="Tipo de diagrama"><button type="button" data-mode="dibujo" aria-pressed="true">Dibujo</button><button type="button" data-mode="simbolos" aria-pressed="false">Símbolos</button></div>
+        </div>
+        <svg id="diagram" viewBox="0 0 380 250" role="img" aria-label="Diagrama de conexiones del ejemplo"></svg>
+        <p class="diagram-note" id="diagram-note"></p>
       </div>
     </div>
   </section>

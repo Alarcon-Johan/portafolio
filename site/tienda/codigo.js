@@ -1,7 +1,8 @@
 // =====================================================================
 //  EJEMPLOS DE CÓDIGO ARDUINO + SIMULACIÓN ANIMADA
 //  Para agregar un ejemplo: copia uno de "ejemplos", cambia el código
-//  y elige qué simulación usa (sim: "sweep" | "pot" | "boton" | "suave").
+//  y elige qué simulación usa (sim: "sweep" | "pot" | "boton" | "suave")
+//  y qué piezas salen en el diagrama (circuito: "servo", "pot", "boton").
 // =====================================================================
 
 export const ejemplos = [
@@ -10,6 +11,7 @@ export const ejemplos = [
     titulo: "Mover un servo",
     idea: "Lo más básico: el servo va a 0°, espera, va a 180°, espera… para siempre.",
     sim: "sweep",
+    circuito: ["servo"],
     codigo: `#include <Servo.h>
 
 Servo dedo;              // nuestro servo se llama "dedo"
@@ -30,6 +32,7 @@ void loop() {
     titulo: "Potenciómetro controla el dedo",
     idea: "Giras la perilla y el dedo te copia. Mueve la perilla de la animación.",
     sim: "pot",
+    circuito: ["servo", "pot"],
     codigo: `#include <Servo.h>
 
 Servo dedo;
@@ -52,6 +55,7 @@ void loop() {
     titulo: "Botón: abrir y cerrar",
     idea: "Cada vez que presionas el botón, el dedo cambia: abierto ↔ cerrado.",
     sim: "boton",
+    circuito: ["servo", "boton"],
     codigo: `#include <Servo.h>
 
 Servo dedo;
@@ -75,6 +79,7 @@ void loop() {
     titulo: "Cerrar suave (sin tirones)",
     idea: "En vez de saltar de golpe, avanza 1° cada 15 ms. Así no truena el cartón.",
     sim: "suave",
+    circuito: ["servo"],
     codigo: `#include <Servo.h>
 
 Servo dedo;
