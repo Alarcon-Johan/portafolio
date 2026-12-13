@@ -41,7 +41,16 @@ h3{font-size:1.08rem;line-height:1.3}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .disclosure-mini{margin-top:18px;font-size:.8rem;color:var(--muted);max-width:56ch}
 .disclosure-mini strong{color:var(--text)}
+.hero-side{position:relative}
 .hero-art{height:clamp(260px,38vw,430px);display:grid;place-items:center;overflow:hidden}
+.com-mini{position:absolute;right:0;bottom:-10px;width:min(250px,80%);display:grid;gap:4px;padding:14px 16px;text-decoration:none;color:var(--text);background:rgba(16,16,16,.55);border:1px solid rgba(255,255,255,.12);border-radius:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:.72;transition:opacity .25s,border-color .25s}
+.com-mini:hover,.com-mini:focus-visible{opacity:1;border-color:var(--text)}
+.com-mini .prompt{margin:0;font-size:.75rem}
+.com-mini-title{font-size:.85rem;color:var(--muted)}
+.com-mini-title b{color:var(--text)}
+.com-mini ol{list-style:none;margin:4px 0;padding:0;display:grid;gap:2px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere}
+.com-mini ol .n{color:var(--dim);font-weight:400}
+.com-mini-cta{font-size:.75rem;color:var(--dim)}
 #hand{margin:0;color:var(--teal);line-height:1;opacity:.9;white-space:pre;font-family:var(--mono)}
 
 .block{padding-block:44px;border-top:1px solid var(--line)}
@@ -256,7 +265,10 @@ ul.com-list{list-style:none;padding:0}
   .top nav{overflow-x:auto;white-space:nowrap;min-width:0}
   .brand .cursor{display:none}
   .hero{grid-template-columns:1fr;padding-top:34px;gap:10px}
-  .hero-art{order:-1;height:230px}
+  .hero-side{display:contents}
+  .hero-art{order:-1;height:220px}
+  .com-mini{position:static;width:100%;padding:10px 12px;margin-top:14px}
+  .com-mini ol{display:flex;flex-wrap:wrap;gap:4px 12px}
   .checklist li{flex-wrap:wrap}
   .grid{gap:10px}
   .card{display:grid;grid-template-columns:86px 1fr;column-gap:14px;row-gap:6px;padding:14px}
