@@ -91,4 +91,4 @@ kitList.addEventListener('click', async e => {
 });
 
 // ---------- Hero ASCII hand (same turntable as the portfolio) ----------
-asciiPlayer(document.getElementById('hand'), '../ascii/dfntive.json', 12);
+asciiPlayer(document.getElementById('hand'), new URL('../ascii/dfntive.json', import.meta.url).href, 12);
