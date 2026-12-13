@@ -12,6 +12,3 @@ $('contrib').innerHTML = c.contribuidores.length
   ? c.contribuidores.map(p => `<li>${ig(p.user)}<span class="n">${esc(p.aporte)}</span></li>`).join('')
   : '<li class="empty">Aquí sale tu nombre cuando aportes algo: un componente barato, una mejora o una foto de tu armado.</li>';
 
-// Mini tarjeta del inicio
-$('mini-seg').textContent = c.seguidores.toLocaleString('es-MX');
-$('mini-top').innerHTML = c.comentaristas.slice(0, 3).map((p, i) => `<li><span class="n">#${i + 1}</span> @${esc(p.user)}</li>`).join('');
