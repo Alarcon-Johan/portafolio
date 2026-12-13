@@ -195,6 +195,23 @@ dt::before{content:"> "}
 #arduino .readout{color:#3ee0c4;background:#071012}
 #arduino .knob input{accent-color:#3ee0c4}
 
+/* ---- Comunidad ---- */
+.com-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px}
+.com-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start}
+.podium{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.podium li{display:grid;justify-items:center;gap:4px;text-align:center;padding:14px 8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+.podium .p1{order:2;padding-block:26px;border-color:var(--text)}.podium .p2{order:1}.podium .p3{order:3}
+.podium .medal{font:700 1.6rem var(--mono)}
+.podium a,.com-list a{color:var(--text);font-weight:700;text-decoration:none}
+.podium a:hover,.com-list a:hover{text-decoration:underline}
+.podium .empty{grid-column:1 / -1;color:var(--muted);font-weight:400}
+.n{font-size:.78rem;color:var(--muted)}
+.com-list{margin:0;padding-left:1.6em;display:grid;gap:6px}
+ul.com-list{list-style:none;padding:0}
+.com-list li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;background:var(--panel2);border-radius:6px}
+.com-list .empty{color:var(--muted);font-size:.85rem}
+.com-note{margin-top:12px;font-size:.75rem;color:var(--dim)}
+
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .tabs button{font:inherit;font-size:.85rem;min-height:40px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#0a0a0a}
@@ -222,7 +239,7 @@ dt::before{content:"> "}
 .push:active{background:var(--teal);color:#0a0a0a}
 
 @media (max-width:760px){
-  .code-grid,.ard-grid{grid-template-columns:1fr}
+  .code-grid,.ard-grid,.com-grid{grid-template-columns:1fr}
   .ard-3d{height:250px}
   .ard-board{scale:.62}
   .sim-box{order:-1}

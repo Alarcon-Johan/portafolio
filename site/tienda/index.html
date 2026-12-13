@@ -15,12 +15,14 @@
 <script type="module" src="./tienda.js"></script>
 <script type="module" src="./sim.js"></script>
 <script type="module" src="./arduino.js"></script>
+<script type="module" src="./comunidad-ui.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="top">
   <a class="brand" href="#main">johan_labs<span class="cursor">_</span></a>
   <nav aria-label="Secciones">
+    <a href="#comunidad">comunidad</a>
     <a href="#electronica">electrónica</a>
     <a href="#plano">plano</a>
     <a href="#arduino">arduino</a>
@@ -33,9 +35,9 @@
 <main id="main">
   <section class="hero">
     <div class="hero-copy">
-      <p class="prompt">&gt; johan_labs // tienda</p>
+      <p class="prompt">&gt; johan_labs // hecha con la comunidad</p>
       <h1>Las piezas para armar tu <em>mano biónica</em>.</h1>
-      <p class="lede">Exactamente lo que uso en la serie, explicado: qué es, por qué lo uso y dónde comprarlo. Las guías, planos y código siguen <strong>gratis</strong>.</p>
+      <p class="lede">Esta página es de la comunidad de <strong>@johan_labs</strong>: lo que uso en la serie, explicado, con lo que ustedes van encontrando y aportando. Las guías, planos y código siguen <strong>gratis</strong>.</p>
       <div class="cta">
         <a class="btn solid" href="#electronica">Ver electrónica</a>
         <a class="btn" href="#kits">Todo para el dedo</a>
@@ -43,6 +45,28 @@
       <p class="disclosure-mini">Links de afiliado: si compras, Mercado Libre me da una pequeña comisión y a ti no te cuesta más.</p>
     </div>
     <div class="hero-art" aria-hidden="true"><pre id="hand"></pre></div>
+  </section>
+
+  <section id="comunidad" class="block">
+    <div class="block-head">
+      <p class="prompt">&gt; who --comunidad</p>
+      <h2>Esto lo armamos entre todos</h2>
+      <p class="sub" id="com-sub"></p>
+    </div>
+    <div class="com-grid">
+      <div class="com-card">
+        <h3>Los que más comentan</h3>
+        <ol class="podium" id="podium"></ol>
+        <ol class="com-list" id="com-list" start="4"></ol>
+      </div>
+      <div class="com-card">
+        <h3>Contribuidores</h3>
+        <p class="sub">Gente que encontró una pieza más barata, corrigió algo o compartió su armado.</p>
+        <ul class="com-list" id="contrib"></ul>
+        <a class="btn" href="https://ig.me/m/johan_labs" target="_blank" rel="noopener">Quiero aportar algo</a>
+      </div>
+    </div>
+    <p class="com-note">Salen usuarios que comentaron públicamente en los reels de @johan_labs en los últimos 30 días. ¿No quieres aparecer? Mándame DM y te quito.</p>
   </section>
 
   <section id="electronica" class="block">
@@ -95,8 +119,8 @@
   <section id="arduino" class="block">
     <div class="block-head">
       <p class="prompt">&gt; man arduino</p>
-      <h2>¿Qué es eso de los pines?</h2>
-      <p class="sub">Toca una parte del Arduino y mira qué hace.</p>
+      <h2>¿Cómo funciona el Arduino?</h2>
+      <p class="sub">Toca una parte del Arduino y mira qué hace cada pin.</p>
     </div>
     <div class="ard-grid">
       <div class="ard-stage">
