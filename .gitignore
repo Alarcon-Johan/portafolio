@@ -31,3 +31,4 @@ service-account*.json
 secrets/
 .agents/
 .codex/
+site/tienda/comunidad-data.json
