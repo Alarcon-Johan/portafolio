@@ -66,6 +66,7 @@ const PARTS = {
   servo: { y: 40, h: 62, terms: [['5V', 54, '+ rojo'], ['GND', 70, '− café'], ['9', 86, 'señal']] },
   pot:   { y: 112, h: 62, terms: [['5V', 126, ''], ['A0', 142, ''], ['GND', 158, '']] },
   boton: { y: 184, h: 44, terms: [['2', 196, ''], ['GND', 214, '']] },
+  emg:   { y: 112, h: 62, terms: [['5V', 126, '+'], ['A0', 142, 'SIG'], ['GND', 158, '−']] },
 };
 function partArt(id, p, sym) {
   const cx = 300, y = p.y, mid = y + p.h / 2;
@@ -78,6 +79,13 @@ function partArt(id, p, sym) {
   if (id === 'boton') return sym
     ? `<path d="M262 196H284M262 214H284M284 196V200M284 214V210" stroke="#e6edf3" stroke-width="2" fill="none"/><path d="M284 200l14 6" stroke="#e6edf3" stroke-width="2"/><circle cx="284" cy="200" r="2" fill="#e6edf3"/><circle cx="284" cy="210" r="2" fill="#e6edf3"/><text x="${cx + 12}" y="210">botón</text>`
     : `<rect x="276" y="${y + 4}" width="40" height="36" rx="4" fill="#1b1b1b" stroke="#9aa4ad"/><circle cx="296" cy="${mid}" r="10" fill="#ff5a5a"/><path d="M262 196H276M262 214H276" stroke="#9aa4ad" stroke-width="3"/><text x="330" y="${mid + 4}">botón</text>`;
+  if (id === 'emg') {
+    const el = [128, 142, 156].map((ey, i) => `<path d="M322 ${ey}H338" stroke="${sym ? '#e6edf3' : '#7ee787'}" stroke-width="${sym ? 1.4 : 2}"/><circle cx="344" cy="${ey}" r="${sym ? 3 : 6}" fill="${sym ? 'none' : '#e6edf3'}" stroke="${sym ? '#e6edf3' : '#7ee787'}" stroke-width="2"/><text x="${sym ? 350 : 353}" y="${ey + 3}" font-size="8">${['E1', 'E2', 'REF'][i]}</text>`).join('');
+    return (sym
+      ? `<rect x="266" y="${y + 2}" width="56" height="${p.h - 4}" fill="none" stroke="#e6edf3" stroke-width="2"/><path d="M282 128V156L310 142Z" fill="none" stroke="#e6edf3" stroke-width="1.6"/><text x="290" y="${y + p.h + 10}" text-anchor="middle">amplificador</text>`
+      : `<rect x="266" y="${y + 2}" width="56" height="${p.h - 4}" rx="6" fill="#1f6f3a" stroke="#7ee787"/><text x="294" y="${mid + 4}" text-anchor="middle" class="t-b">EMG</text><text x="288" y="${y + p.h + 10}" text-anchor="middle">sensor</text>`)
+      + el + `<text x="348" y="${y + p.h + 10}" text-anchor="middle" font-size="8">electrodos</text>`;
+  }
 }
 function renderDiagram() {
   const sym = mode === 'simbolos';
@@ -101,9 +109,10 @@ function renderDiagram() {
     `<rect x="${sym ? 117 : 112}" y="${y - 4}" width="8" height="8" fill="${used.has(n) ? (sym ? '#e6edf3' : COL[n]) : '#3a4a55'}"/><text x="${sym ? 112 : 106}" y="${y + 4}" text-anchor="end" class="${used.has(n) ? 't-b' : ''}">${n}</text>`).join('');
   const gnd = sym && used.has('GND') ? `<path d="M164 230v-8M156 230h16M159 234h10M162 238h4" stroke="#e6edf3" stroke-width="1.6"/><path d="M164 222V${Math.max(...parts.flatMap(id => PARTS[id].terms.filter(t => t[0] === 'GND').map(t => t[1])))}" stroke="#e6edf3" stroke-width="1.6"/>` : '';
   diag.innerHTML = board + pins + wires + arts + gnd;
-  note.textContent = parts.includes('servo')
-    ? 'Servo: café/negro = GND, rojo = 5V, naranja/amarillo = señal. Con un MG995 usa fuente de 5 V aparte y une su GND con el del Arduino.'
-    : '';
+  const notas = [];
+  if (parts.includes('servo')) notas.push('Servo: café/negro = GND, rojo = 5V, naranja/amarillo = señal. Con un MG995 usa fuente de 5 V aparte y une su GND con el del Arduino.');
+  if (parts.includes('emg')) notas.push('Sensor muscular: + a 5V, − a GND y SIG a A0. Pega E1 y E2 a lo largo del músculo (uno en medio y otro cerca del final) y REF en una parte con hueso, como el codo. Si tu módulo usa 2 pilas de 9 V, esas van al sensor y su GND se une con el del Arduino.');
+  note.textContent = notas.join(' ');
 }
 document.querySelector('.seg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -160,6 +169,39 @@ const sims = {
       readout.textContent = `cerrado = ${s.cerrado}   servo: ${Math.round(s.angle)}°`;
     },
   },
+  musculo: {
+    init() {
+      controls.innerHTML = `<button type="button" id="squeeze" class="push">Mantén presionado: aprieta el músculo</button>`;
+      const state = { angle: 0, target: 0, f: 0, press: false, demo: true, t: 0, acc: 0, raw: [], env: [], k: 0 };
+      const b = $('#squeeze');
+      const on = v => e => { if (e.cancelable) e.preventDefault(); state.press = v; state.demo = false; b.classList.toggle('on', v); };
+      b.addEventListener('pointerdown', on(true));
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, on(false)));
+      b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') on(true)(e); });
+      b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') on(false)(e); });
+      b.addEventListener('contextmenu', e => e.preventDefault());
+      return state;
+    },
+    step(s, dt) {
+      s.t += dt;
+      const press = s.demo ? (s.t % 3200) < 1500 : s.press;
+      s.f += ((press ? 1 : 0) - s.f) * Math.min(1, dt / 140);
+      // Señal que manda el sensor (ya "suavizada") + ruido; y la cruda que ve el electrodo.
+      s.acc += dt;
+      while (s.acc >= 25 || !s.env.length) {
+        s.acc = Math.max(0, s.acc - 25);
+        s.env.push(Math.max(0, Math.min(1023, 70 + s.f * 680 + (Math.random() - .5) * (30 + s.f * 90))));
+        s.raw.push((Math.random() - .5) * (60 + s.f * 900));
+        if (s.env.length > 66) { s.env.shift(); s.raw.shift(); }
+      }
+      const senal = Math.round(s.env[s.env.length - 1]), cierra = senal > 400;
+      s.target = cierra ? 180 : 0;
+      s.k = (s.k + dt) % 900;
+      mark(s.k < 300 ? 'analogRead' : s.k < 600 ? 'if (senal' : cierra ? 'dedo.write(180)' : 'dedo.write(0)');
+      readout.textContent = `senal = ${senal}  ${cierra ? '>' : '<'} UMBRAL (400)  →  dedo ${cierra ? 'cerrado' : 'abierto'}`;
+      drawEmg(s);
+    },
+  },
   suave: {
     init() { return { angle: 0, target: 0, a: 0, dir: 1, t: 0 }; },
     step(s, dt) {
@@ -171,6 +213,23 @@ const sims = {
     },
   },
 };
+
+// Brazo con músculo, electrodos y la gráfica de la señal.
+const emgG = $('#sim-emg'), bicep = $('#emg-bicep'), e1 = $('#emg-e1'), e2 = $('#emg-e2');
+const w1 = $('#emg-w1'), w2 = $('#emg-w2'), envL = $('#emg-env'), rawL = $('#emg-raw'), emgTag = $('#emg-tag');
+function drawEmg(s) {
+  const ry = 9 + 13 * s.f, cy = 72 - ry * 0.45, top = cy - ry;
+  bicep.setAttribute('ry', ry); bicep.setAttribute('cy', cy);
+  bicep.style.fillOpacity = .2 + .55 * s.f;
+  emgTag.setAttribute('y', Math.max(cy + 4, 84));
+  const pos = [[70, top + ry * 0.12], [108, top + ry * 0.2]];
+  [e1, e2].forEach((e, i) => { e.setAttribute('cx', pos[i][0]); e.setAttribute('cy', pos[i][1]); });
+  w1.setAttribute('points', `${pos[0][0]},${pos[0][1]} ${pos[0][0]},20 180,20`);
+  w2.setAttribute('points', `${pos[1][0]},${pos[1][1]} ${pos[1][0]},27 180,27`);
+  const x = i => 16 + i * 3, y = v => 152 - v / 1023 * 34;
+  envL.setAttribute('points', s.env.map((v, i) => `${x(i)},${y(v).toFixed(1)}`).join(' '));
+  rawL.setAttribute('points', s.raw.map((v, i) => `${x(i)},${(135 + v / 1023 * 30).toFixed(1)}`).join(' '));
+}
 
 function loop(now) {
   timer = requestAnimationFrame(loop);
@@ -188,6 +247,7 @@ function select(id) {
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === ex.id));
   idea.textContent = ex.idea;
   controls.innerHTML = '';
+  emgG.style.display = ex.sim === 'musculo' ? '' : 'none';
   renderCode();
   st = sims[ex.sim].init();
   cancelAnimationFrame(timer); last = 0;

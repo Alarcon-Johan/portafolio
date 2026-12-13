@@ -189,6 +189,24 @@
           <g id="sim-finger"><line class="ph"/><line class="ph"/><line class="ph"/></g>
           <line id="tag-dedo-line" class="tag-line"/><text id="tag-dedo" class="tag">DEDO</text>
           <text x="176" y="222" class="tag" style="fill:#ffd27a">tendón (hilo)</text>
+          <g id="sim-emg" style="display:none">
+            <rect x="18" y="70" width="160" height="32" rx="16" class="emg-skin"/>
+            <ellipse id="emg-bicep" cx="88" cy="72" rx="44" ry="9" class="emg-musc"/>
+            <text id="emg-tag" x="88" y="92" class="tag" style="fill:#ff8a8a">MÚSCULO</text>
+            <polyline id="emg-w1" class="emg-wire" points=""/><polyline id="emg-w2" class="emg-wire" points=""/>
+            <polyline class="emg-wire" points="160,96 170,96 170,34 180,34"/>
+            <circle id="emg-e1" r="5" class="emg-el"/><circle id="emg-e2" r="5" class="emg-el"/>
+            <circle cx="160" cy="96" r="5" class="emg-el"/>
+            <text x="148" y="112" class="lbl" text-anchor="middle" font-size="9">ref.</text>
+            <rect x="180" y="12" width="48" height="38" rx="4" class="emg-box"/>
+            <text x="204" y="29" class="tag" style="fill:#7ee787">EMG</text>
+            <text x="204" y="43" class="lbl" text-anchor="middle" font-size="8">SIG→A0</text>
+            <rect x="14" y="116" width="196" height="38" rx="4" class="emg-plot"/>
+            <line x1="14" x2="210" y1="139" y2="139" class="emg-umbral"/>
+            <text x="206" y="136" class="lbl" text-anchor="end" font-size="8" style="fill:#ffd27a">UMBRAL</text>
+            <polyline id="emg-raw" class="emg-raw" points=""/>
+            <polyline id="emg-env" class="emg-env" points=""/>
+          </g>
           
         </svg>
         <p class="readout" id="sim-readout"></p>

@@ -1,8 +1,8 @@
 // =====================================================================
 //  EJEMPLOS DE CÓDIGO ARDUINO + SIMULACIÓN ANIMADA
 //  Para agregar un ejemplo: copia uno de "ejemplos", cambia el código
-//  y elige qué simulación usa (sim: "sweep" | "pot" | "boton" | "suave")
-//  y qué piezas salen en el diagrama (circuito: "servo", "pot", "boton").
+//  y elige qué simulación usa (sim: "sweep" | "pot" | "boton" | "suave" | "musculo")
+//  y qué piezas salen en el diagrama (circuito: "servo", "pot", "boton", "emg").
 // =====================================================================
 
 export const ejemplos = [
@@ -97,6 +97,34 @@ void loop() {
     dedo.write(a);
     delay(15);
   }
+}`,
+  },
+  {
+    id: "musculo",
+    titulo: "Sensor muscular mueve el dedo",
+    idea: "Cuando aprietas, tu cerebro manda pulsitos eléctricos al músculo. Los electrodos los captan, el sensor los hace 1000 veces más grandes y el Arduino los lee como un número. Mantén presionado el botón para apretar el músculo.",
+    sim: "musculo",
+    circuito: ["servo", "emg"],
+    codigo: `#include <Servo.h>
+
+Servo dedo;
+int UMBRAL = 400;     // a partir de aquí cuenta como "apretar"
+
+void setup() {
+  dedo.attach(9);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int senal = analogRead(A0);   // fuerza del músculo: 0 a 1023
+  Serial.println(senal);        // míralo en el Serial Plotter
+
+  if (senal > UMBRAL) {         // ¿apretaste?
+    dedo.write(180);            // cierra el dedo
+  } else {
+    dedo.write(0);              // abre el dedo
+  }
+  delay(20);
 }`,
   },
 ];

@@ -167,6 +167,17 @@ export const productos = [
     link: ml("sensor flex arduino"),
     pendiente: true,
   },
+  {
+    id: "sensor-emg",
+    categoria: "Prototipado",
+    nombre: "Sensor muscular (EMG)",
+    icono: "emg",
+    que: "Lee la electricidad de tu músculo con 3 electrodos pegados en la piel.",
+    porque: "Es como funcionan las prótesis de verdad: aprietas el músculo y la mano se cierra.",
+    tip: "Compra electrodos extra: son de un solo uso y se despegan con el sudor.",
+    link: ml("sensor muscular emg arduino electrodos"),
+    pendiente: true,
+  },
 
   {
     id: "resistencias",
