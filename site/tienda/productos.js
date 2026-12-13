@@ -35,8 +35,7 @@ export const productos = [
     que: "Lo mismo que el Uno pero del tamaño de un dedo.",
     porque: "Para cuando la mano ya va montada en el brazo y no cabe un Uno.",
     tip: "Busca la que ya viene con los pines soldados.",
-    link: ml("arduino nano pines soldados"),
-    pendiente: true,
+    link: "https://meli.la/2iyfZXv",
   },
   {
     id: "esp32",
@@ -46,8 +45,7 @@ export const productos = [
     que: "Microcontrolador con WiFi y Bluetooth, mucho más rápido que un Arduino.",
     porque: "Para controlar la mano desde el celular o mandar datos de los sensores.",
     tip: "Para la serie no es obligatorio: empieza con Arduino.",
-    link: ml("esp32 devkit v1"),
-    pendiente: true,
+    link: "https://meli.la/1bjKYTw",
   },
 
   // ---------------- MOTORES ----------------
@@ -59,8 +57,7 @@ export const productos = [
     que: "Motorcito que gira a la posición que tú le pidas (0 a 180°).",
     porque: "Es el más barato para probar un dedo de cartón. Engranes de plástico.",
     tip: "Cómpralo en paquete de 5: sale más barato y vas a usar uno por dedo.",
-    link: ml("servo sg90 paquete 5"),
-    pendiente: true,
+    link: "https://meli.la/23P2C3K",
   },
   {
     id: "servo-mg90s",
@@ -70,8 +67,7 @@ export const productos = [
     que: "Mismo tamaño que el SG90 pero con engranes de metal.",
     porque: "Es el otro que uso: chiquito, con engranes de metal, cabe dentro de un dedo o la palma.",
     tip: "Si vas a cerrar el puño con fuerza, vale la pena la diferencia.",
-    link: ml("servo mg90s metalico"),
-    pendiente: true,
+    link: "https://meli.la/2hDBTct",
   },
   {
     id: "servo-mg995",
@@ -81,8 +77,7 @@ export const productos = [
     que: "Servo grande con engranes de metal, de los más usados en robótica.",
     porque: "Es el que uso normalmente: tiene fuerza de sobra para jalar el tendón y cerrar el dedo.",
     tip: "Al arrancar o al forzarlo jala bastante corriente. Si el Arduino se reinicia, dale su propia fuente de 5 V.",
-    link: ml("servo mg995"),
-    pendiente: true,
+    link: "https://meli.la/2tvCMpg",
   },
   {
     id: "servo-mg996r",
@@ -92,8 +87,7 @@ export const productos = [
     que: "Servo grande y fuerte (unos 10 kg·cm).",
     porque: "Para la muñeca o para jalar varios dedos a la vez.",
     tip: "Consume mucha corriente: nunca lo alimentes desde el 5 V del Arduino.",
-    link: ml("servo mg996r"),
-    pendiente: true,
+    link: "https://meli.la/21LrVEa",
   },
   {
     id: "pca9685",
@@ -103,8 +97,7 @@ export const productos = [
     que: "Tarjeta que controla hasta 16 servos usando solo 2 pines del Arduino.",
     porque: "Cuando ya son 5 dedos + muñeca, el Arduino solo no se da abasto.",
     tip: "Tiene su propia entrada de energía para los servos: úsala.",
-    link: ml("pca9685 16 canales servo"),
-    pendiente: true,
+    link: "https://meli.la/1jTQghR",
   },
 
   // ---------------- ENERGÍA ----------------
@@ -116,8 +109,7 @@ export const productos = [
     que: "Eliminador de pared que da 5 V estables.",
     porque: "Los servos que tiemblan casi siempre tienen hambre de corriente. Esto lo arregla.",
     tip: "Agrega un adaptador plug hembra a bornes para conectarla a la protoboard.",
-    link: ml("fuente 5v 3a plug"),
-    pendiente: true,
+    link: "https://meli.la/2aZKGQU",
   },
   {
     id: "portapilas-4aa",
@@ -127,8 +119,7 @@ export const productos = [
     que: "Porta 4 pilas AA: unos 6 V para mover servos sin cable a la pared.",
     porque: "Para que la mano sea portátil mientras pruebas.",
     tip: "Con pilas recargables NiMH da 4.8 V, perfecto para servos chicos.",
-    link: ml("portapilas 4 aa switch"),
-    pendiente: true,
+    link: "https://meli.la/2PDXXzL",
   },
 
   // ---------------- PROTOTIPADO ----------------
@@ -140,8 +131,7 @@ export const productos = [
     que: "Tablilla para conectar todo sin soldar, más cables para hacerlo.",
     porque: "Así armo cada prueba de la serie antes de dejarla fija.",
     tip: "Pide el kit que trae jumpers macho-macho y macho-hembra.",
-    link: ml("protoboard 830 jumpers kit"),
-    pendiente: true,
+    link: "https://meli.la/1pd8PuL",
   },
   {
     id: "potenciometro",
@@ -151,8 +141,7 @@ export const productos = [
     que: "Perilla que le dice al Arduino un valor de 0 a 1023.",
     porque: "La forma más fácil de mover un dedo a mano y entender cómo funciona el control.",
     tip: "Paquete de 5 o 10, son muy baratos.",
-    link: ml("potenciometro 10k paquete"),
-    pendiente: true,
+    link: "https://meli.la/2DWAoaN",
   },
   {
     id: "botones",
@@ -173,6 +162,8 @@ export const productos = [
     que: "Tira que cambia su resistencia cuando la doblas.",
     porque: "Para copiar el movimiento de tu dedo con un guante.",
     tip: "Es caro en comparación: cómpralo hasta llegar a ese episodio.",
+    // comunidad: true muestra el aviso "¿encontraste uno barato? mándamelo por DM".
+    comunidad: true,
     link: ml("sensor flex arduino"),
     pendiente: true,
   },
@@ -185,19 +176,17 @@ export const productos = [
     que: "Cajita con resistencias de muchos valores.",
     porque: "Para LEDs, botones y para entender la Ley de Ohm de la serie.",
     tip: "El kit de 600 piezas (30 valores) te dura años.",
-    link: ml("kit resistencias 600 piezas"),
-    pendiente: true,
+    link: "https://meli.la/2ZeFEsh",
   },
   {
-    id: "transistores",
+    id: "capacitores",
     categoria: "Prototipado",
-    nombre: "Kit de transistores (2N2222, BC547, TIP120)",
-    icono: "trans",
-    que: "Interruptores electrónicos que el Arduino puede prender y apagar.",
-    porque: "Para mover cosas que piden más corriente que la que da un pin.",
-    tip: "Lo vas a necesitar más adelante en la serie, no para el dedo.",
-    link: ml("kit transistores 2n2222 bc547 tip120"),
-    pendiente: true,
+    nombre: "Kit de capacitores electrolíticos",
+    icono: "cap",
+    que: "Pequeños tanques de energía que se cargan y descargan muy rápido.",
+    porque: "Uno de 470 a 1000 µF en la alimentación de los servos evita que el Arduino se reinicie cuando el servo arranca.",
+    tip: "Tienen polaridad: la patita corta (franja blanca) va a GND.",
+    link: "https://meli.la/1h72ygQ",
   },
 
   // ---------------- HERRAMIENTAS ----------------
@@ -209,8 +198,7 @@ export const productos = [
     que: "Mide voltaje, corriente y continuidad.",
     porque: "Sin esto, encontrar una falla es adivinar.",
     tip: "Uno básico basta. Que tenga pitido de continuidad.",
-    link: ml("multimetro digital continuidad"),
-    pendiente: true,
+    link: "https://meli.la/2XtdbcB",
   },
   {
     id: "pistola-silicon",
@@ -220,8 +208,7 @@ export const productos = [
     que: "Pega cartón, popotes y servos en segundos.",
     porque: "Es lo que más uso para armar la mano de cartón.",
     tip: "La de 20 W es suficiente. Compra barras extra.",
-    link: ml("pistola silicon caliente 20w barras"),
-    pendiente: true,
+    link: "https://meli.la/2G4MYP1",
   },
   {
     id: "hilo-nylon",
@@ -231,8 +218,7 @@ export const productos = [
     que: "Hilo delgado y muy resistente.",
     porque: "Son los tendones de la mano: el servo jala el hilo y el dedo se cierra.",
     tip: "Entre 0.4 y 0.6 mm funciona bien. No uses hilo de coser: se estira.",
-    link: ml("hilo nylon pesca 0.5 mm"),
-    pendiente: true,
+    link: "https://meli.la/2Y53gpZ",
   },
 ];
 

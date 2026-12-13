@@ -65,6 +65,9 @@ dl{display:grid;gap:3px;font-size:.86rem;color:var(--muted)}
 dt{color:var(--teal);font-size:.74rem;margin-top:6px}
 dt::before{content:"> "}
 .buy{margin-top:6px}
+.community{font-size:.8rem;color:var(--text);border:1px dashed var(--teal-d);border-radius:8px;padding:8px 10px}
+.community a{color:var(--teal)}
+@media(max-width:760px){.card .community{grid-column:1 / -1}}
 
 .kit{padding:22px;background:var(--panel);border:1px solid var(--teal-d);border-radius:12px;margin-bottom:14px}
 .kit.soon{border-color:var(--line);opacity:.65}

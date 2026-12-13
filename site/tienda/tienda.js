@@ -16,7 +16,7 @@ const icons = {
   meter:   ['┌───────┐', '│ 4.98V │', '│  (◎)  │', '│ ●   ● │', '└─┬───┬─┘'],
   glue:    ['  ╭─────╮', '══╡     ╞▶', '  ╰──┬──╯', '     ┃   '],
   res:     ['  ═╡▌▐▌╞═  ', '  ═╡▌▐▌╞═  ', '  ═╡▌▐▌╞═  '],
-  trans:   ['  ╭───╮  ', '  │TIP│  ', '  ╰┬┬┬╯  ', '   ┃┃┃   '],
+  cap:     ['  ╭───╮  ', '  │ ▐ │  ', '  │ + │  ', '  ╰┬─┬╯  ', '   ┃ ┃   '],
   thread:  ['  ╭───╮  ', ' ( ═══ )~~~', '  ╰───╯  '],
 };
 
@@ -47,6 +47,7 @@ grid.innerHTML = productos.map(p => `
         ${p.tip ? `<dt>tip</dt><dd>${esc(p.tip)}</dd>` : ''}
       </dl>
     </details>
+    ${p.comunidad ? `<p class="community">¿Encontraste uno barato que sirva? <a href="https://ig.me/m/johan_labs" target="_blank" rel="noopener">Mándamelo por DM</a> y lo ponemos aquí con tu nombre.</p>` : ''}
     ${buy(p)}
   </article>`).join('');
 
