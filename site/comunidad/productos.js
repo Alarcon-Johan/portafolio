@@ -1,5 +1,5 @@
 // =====================================================================
-//  TIENDA johan_labs — EL ÚNICO ARCHIVO QUE TIENES QUE EDITAR
+//  COMUNIDAD johan_labs — EL ÚNICO ARCHIVO QUE TIENES QUE EDITAR
 // =====================================================================
 //  Cómo cambiar un link:
 //   1. En Mercado Libre Afiliados, genera el link del producto.
@@ -9,7 +9,7 @@
 //  Mientras no tengas links de afiliado, "link" puede ser una búsqueda
 //  normal de Mercado Libre (así ya funciona hoy, solo que sin comisión).
 //  "pendiente: true" = todavía no es link de afiliado. Abre la página con
-//  ?admin al final (…/tienda/?admin) para ver cuáles te faltan.
+//  ?admin al final (…/comunidad/?admin) para ver cuáles te faltan.
 //  Cuando pegues tu link de afiliado, borra esa línea o ponla en false.
 // =====================================================================
 
