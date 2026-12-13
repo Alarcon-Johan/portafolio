@@ -1,4 +1,8 @@
-import { comunidad as c } from './comunidad.js';
+import { comunidad as base } from './comunidad.js';
+// Datos frescos de Instagram (los genera la publicación diaria); si no hay, usa comunidad.js.
+let fresh = {};
+try { const r = await fetch(new URL('./comunidad-data.json', import.meta.url)); if (r.ok) fresh = await r.json(); } catch {}
+const c = { ...base, ...Object.fromEntries(Object.entries(fresh).filter(([, v]) => v != null && (!Array.isArray(v) || v.length))) };
 const $ = s => document.getElementById(s);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const ig = u => `<a href="https://www.instagram.com/${encodeURIComponent(u)}/" target="_blank" rel="noopener">@${esc(u)}</a>`;
