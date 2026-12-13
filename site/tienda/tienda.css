@@ -212,6 +212,10 @@ ul.com-list{list-style:none;padding:0}
 .com-list .empty{color:var(--muted);font-size:.85rem}
 .com-note{margin-top:12px;font-size:.75rem;color:var(--dim)}
 
+.manifesto{border-top:1px solid var(--line);padding-block:clamp(48px,9vw,96px)}
+.manifesto p{font-size:clamp(1.6rem,4.6vw,3.2rem);font-weight:700;line-height:1.12;letter-spacing:-.03em;max-width:22ch}
+.manifesto .q{color:var(--dim)}
+
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .tabs button{font:inherit;font-size:.85rem;min-height:40px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#0a0a0a}
