@@ -6,6 +6,13 @@
 //  Si alguien no quiere salir, bórralo de aquí.
 // =====================================================================
 export const comunidad = {
+  // Muro de la comunidad (Giscus). Copia estos 4 valores de giscus.app.
+  muro: {
+    repo: "Alarcon-Johan/portafolio",
+    repoId: "",        // data-repo-id
+    categoria: "Announcements",
+    categoriaId: "",   // data-category-id
+  },
   seguidores: 5913,           // actualízalo cuando quieras
   actualizado: "12 dic 2026",
   comentaristas: [

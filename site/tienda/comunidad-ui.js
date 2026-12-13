@@ -27,3 +27,24 @@ if (nuevos.length > 3 && !matchMedia('(prefers-reduced-motion: reduce)').matches
     if (k === nuevos.length) setTimeout(() => { ul.style.transition = 'none'; ul.style.transform = 'translateY(0)'; k = 0; }, 520);
   }, 2200);
 }
+
+// Muro (Giscus): se carga solo cuando el muro aparece en pantalla.
+const box = $('muro-box'), m = c.muro || {};
+if (!m.repoId || !m.categoriaId) {
+  box.innerHTML = '<p class="sub">El muro abre muy pronto. Mientras, mándame tus ideas por <a href="https://ig.me/m/johan_labs" target="_blank" rel="noopener">DM</a>.</p>';
+} else {
+  new IntersectionObserver(([en], obs) => {
+    if (!en.isIntersecting) return;
+    obs.disconnect();
+    box.innerHTML = '';
+    const sc = document.createElement('script');
+    Object.entries({
+      src: 'https://giscus.app/client.js', 'data-repo': m.repo, 'data-repo-id': m.repoId,
+      'data-category': m.categoria, 'data-category-id': m.categoriaId, 'data-mapping': 'specific',
+      'data-term': 'Muro de la comunidad', 'data-strict': '1', 'data-reactions-enabled': '1',
+      'data-emit-metadata': '0', 'data-input-position': 'top', 'data-theme': 'transparent_dark',
+      'data-lang': 'es', 'data-loading': 'lazy', crossorigin: 'anonymous', async: '',
+    }).forEach(([k, v]) => sc.setAttribute(k, v));
+    box.append(sc);
+  }, { rootMargin: '400px' }).observe(box);
+}
