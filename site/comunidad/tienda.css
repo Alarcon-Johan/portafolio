@@ -165,6 +165,8 @@ dt::before{content:"> "}
 /* ---- Arduino 3D ---- */
 #arduino{--teal:#3ee0c4;--teal-d:#1d7f70}
 .ard-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
+.ard-grid>*,.code-grid>*,.com-grid>*{min-width:0}
+html,body{overflow-x:clip}
 .ard-stage{background:radial-gradient(ellipse at 50% 40%,#0f2430,#060b0e 70%);border:1px solid #1f3a38;border-radius:12px;padding:10px 10px 14px;overflow:hidden}
 .ard-3d{height:360px;display:flex;align-items:center;justify-content:center;perspective:1100px}
 .ard-board{position:relative;width:440px;height:300px;flex:none;background:linear-gradient(135deg,#0b6fa8,#075585);border-radius:14px;transform-style:preserve-3d;transform:rotateX(52deg) rotateZ(-28deg);box-shadow:0 0 0 2px #0a4a72,0 30px 60px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite}
@@ -193,7 +195,7 @@ dt::before{content:"> "}
 .ard-legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .ard-legend button{font:inherit;font-size:.8rem;min-height:38px;padding:5px 12px;border-radius:999px;border:1px solid #1f3a38;background:#0b1214;color:#9fb4b1;cursor:pointer}
 .ard-legend button[aria-pressed=true]{background:#3ee0c4;color:#04221d;border-color:#3ee0c4}
-.ard-side{display:grid;gap:12px;background:#0b1214;border:1px solid #1f3a38;border-radius:12px;padding:18px}
+.ard-side{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:#0b1214;border:1px solid #1f3a38;border-radius:12px;padding:18px}
 #ard-info h3{color:#e6edf3}
 .mini-code{margin:10px 0 0;padding:10px 12px;background:#0d1117;border:1px solid #30363d;border-radius:8px;color:#d2a8ff;font-size:.8rem;overflow-x:auto}
 #ard-scene{width:100%;background:#071012;border:1px solid #1f3a38;border-radius:10px}
@@ -277,12 +279,12 @@ ul.com-list{list-style:none;padding:0}
   .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
   .filters button{flex:none}
   .tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:5;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(7,7,7,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-  .tabbar a{display:grid;justify-items:center;gap:2px;padding:4px 0;min-height:48px;font-size:.62rem;color:var(--muted);text-decoration:none;border-radius:8px}
+  .tabbar a{display:grid;justify-items:center;gap:2px;padding:4px 0;min-height:48px;font-size:min(.62rem,2.6vw);color:var(--muted);text-decoration:none;border-radius:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .tabbar i{font-style:normal;font-size:.95rem;color:var(--text)}
   .tabbar a.on{background:var(--panel2);color:var(--text)}
   .block{padding-block:34px}
   h2{font-size:1.6rem}
-  .code-grid,.ard-grid,.com-grid{grid-template-columns:1fr}
+  .code-grid,.ard-grid,.com-grid{grid-template-columns:minmax(0,1fr)}
   .ard-3d{height:250px}
   .ard-board{scale:.62}
   .sim-box{order:-1}
@@ -308,3 +310,4 @@ ul.com-list{list-style:none;padding:0}
   .checklist .btn{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){.ard-board{animation:none}.zone.on .tendon{animation:none}.cursor{animation:none}html{scroll-behavior:auto}.card:hover{transform:none}}
+@media(max-width:420px){.ard-board{scale:.52}.ard-3d{height:220px}}
