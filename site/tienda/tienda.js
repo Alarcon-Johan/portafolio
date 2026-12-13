@@ -1,4 +1,4 @@
-import { productos, kits } from './productos.js';
+import { productos, kits, plano } from './productos.js';
 import { asciiPlayer } from '../fx.js';
 
 const icons = {
@@ -90,6 +90,21 @@ kitList.addEventListener('click', async e => {
   catch { b.textContent = 'No se pudo copiar'; }
   setTimeout(() => { b.textContent = 'Copiar lista'; }, 2000);
 });
+
+// ---------- Plano interactivo ----------
+const map = document.getElementById('hand-map');
+const info = document.getElementById('plano-info');
+const showZone = zona => {
+  const z = plano.find(x => x.zona === zona);
+  if (!z) return;
+  map.querySelectorAll('.zone').forEach(g => g.classList.toggle('on', g.dataset.zona === zona));
+  const items = z.items.map(id => byId[id]).filter(Boolean);
+  info.innerHTML = `<p class="prompt">&gt; ${esc(z.zona)}</p><h3>${esc(z.titulo)}</h3><p class="sub">${esc(z.texto)}</p>
+    <ul class="plano-items">${items.map(p => `<li><a href="#${esc(p.id)}" class="name">${esc(p.nombre)}</a>${buy(p, 'Comprar')}</li>`).join('')}</ul>`;
+};
+map.addEventListener('click', e => { const g = e.target.closest('.zone'); if (g) showZone(g.dataset.zona); });
+map.addEventListener('keydown', e => { const g = e.target.closest('.zone'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showZone(g.dataset.zona); } });
+showZone('tendon');
 
 // ---------- Hero ASCII hand (same turntable as the portfolio) ----------
 asciiPlayer(document.getElementById('hand'), new URL('../ascii/dfntive.json', import.meta.url).href, 12);

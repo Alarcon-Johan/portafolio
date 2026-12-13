@@ -20,6 +20,7 @@
   <a class="brand" href="#main">johan_labs<span class="cursor">_</span></a>
   <nav aria-label="Secciones">
     <a href="#electronica">electrónica</a>
+    <a href="#plano">plano</a>
     <a href="#kits">kits</a>
     <a href="https://www.instagram.com/johan_labs/" target="_blank" rel="noopener">instagram</a>
   </nav>
@@ -47,6 +48,44 @@
     </div>
     <div class="filters" role="toolbar" aria-label="Filtrar por categoría"></div>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="plano" class="block">
+    <div class="block-head">
+      <p class="prompt">&gt; open plano_mano.svg</p>
+      <h2>¿Dónde va cada pieza?</h2>
+      <p class="sub">Toca una parte de la mano para ver qué lleva.</p>
+    </div>
+    <div class="plano">
+      <svg id="hand-map" viewBox="0 0 360 520" role="img" aria-label="Plano de la mano biónica con sus partes">
+        <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#12302c" stroke-width="1"/></pattern></defs>
+        <rect width="360" height="520" fill="url(#grid)"/>
+        <g class="zone" data-zona="antebrazo" tabindex="0" role="button" aria-label="Antebrazo">
+          <rect x="105" y="330" width="150" height="180" rx="14"/>
+          <rect class="part" x="125" y="360" width="64" height="44" rx="3"/><text x="157" y="387">UNO</text>
+          <rect class="part" x="200" y="440" width="40" height="24" rx="3"/><text x="220" y="456">MG995</text>
+        </g>
+        <g class="zone" data-zona="energia" tabindex="0" role="button" aria-label="Energía">
+          <rect x="268" y="420" width="70" height="60" rx="8"/><text x="303" y="446">5V</text><text x="303" y="464">+ cap</text>
+          <path class="wire" d="M268 450H240"/>
+        </g>
+        <g class="zone" data-zona="palma" tabindex="0" role="button" aria-label="Palma">
+          <path d="M95 210 Q92 320 120 330 H240 Q275 320 268 210 Z"/>
+          <rect class="part" x="112" y="270" width="26" height="16" rx="2"/><rect class="part" x="146" y="270" width="26" height="16" rx="2"/><rect class="part" x="180" y="270" width="26" height="16" rx="2"/><rect class="part" x="214" y="270" width="26" height="16" rx="2"/>
+          <text x="182" y="306">MG90S ×5</text>
+        </g>
+        <g class="zone" data-zona="dedo" tabindex="0" role="button" aria-label="Dedos">
+          <rect x="98" y="88" width="34" height="120" rx="14"/><rect x="138" y="48" width="34" height="160" rx="14"/><rect x="178" y="40" width="34" height="168" rx="14"/><rect x="218" y="64" width="34" height="144" rx="14"/>
+          <rect x="40" y="200" width="34" height="96" rx="14" transform="rotate(-35 57 248)"/>
+          <path class="joint" d="M98 150h34M98 120h34M138 150h34M138 100h34M178 150h34M178 95h34M218 150h34M218 110h34"/>
+        </g>
+        <g class="zone" data-zona="tendon" tabindex="0" role="button" aria-label="Tendones">
+          <path class="tendon" d="M115 98V278M155 58V278M195 50V278M235 74V278"/>
+          <path class="tendon" d="M157 404V452H200"/>
+        </g>
+      </svg>
+      <div class="plano-info" id="plano-info" aria-live="polite"></div>
+    </div>
   </section>
 
   <section id="kits" class="block">

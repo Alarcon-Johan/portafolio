@@ -91,9 +91,34 @@ dt::before{content:"> "}
 .foot{border-top:1px solid var(--line);padding-block:30px 50px;display:grid;gap:10px;font-size:.8rem;color:var(--muted)}
 .foot strong{color:var(--text)}
 
+
+.plano{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+#hand-map{width:100%;max-height:560px;background:#060a0b;border:1px solid var(--line);border-radius:12px}
+.zone{cursor:pointer;outline:none}
+.zone>rect,.zone>path:not(.wire):not(.joint):not(.tendon){fill:rgba(62,224,196,.04);stroke:var(--teal-d);stroke-width:1.5;transition:fill .2s,stroke .2s}
+.zone .part{fill:#0b1a18;stroke:var(--teal-d)}
+.zone text{fill:var(--muted);font:10px var(--mono);text-anchor:middle;pointer-events:none}
+.zone .joint{stroke:var(--teal-d);stroke-dasharray:3 3;fill:none}
+.zone .wire{stroke:var(--teal-d);stroke-width:2;fill:none}
+.zone .tendon{stroke:#c9a85a;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.zone:hover>*:not(text),.zone:focus-visible>*:not(text){stroke:var(--teal)}
+.zone.on>rect,.zone.on>path:not(.wire):not(.joint):not(.tendon){fill:rgba(62,224,196,.16);stroke:var(--teal);stroke-width:2}
+.zone.on .part{stroke:var(--teal)}
+.zone.on text{fill:var(--teal)}
+.zone.on .tendon{stroke:#ffd27a;stroke-width:3;animation:pull 1s linear infinite}
+@keyframes pull{to{stroke-dashoffset:-20}}
+.plano-info{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:220px}
+.plano-items{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.plano-items li{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--panel2);border-radius:8px}
+.plano-items .name{flex:1;text-decoration:none}
+.plano-items .btn{min-height:36px;padding:5px 12px;font-size:.85rem}
+
 @media (max-width:760px){
+  .plano{grid-template-columns:1fr}
+  #hand-map{max-height:420px}
   body{font-size:14px}
-  .top nav{gap:14px;font-size:.85rem}
+  .top nav{gap:12px;font-size:.82rem}
+  .top nav a[href*="instagram"]{display:none}
   .hero{grid-template-columns:1fr;padding-top:34px;gap:10px}
   .hero-art{order:-1;height:230px}
   .checklist li{flex-wrap:wrap}
@@ -104,4 +129,4 @@ dt::before{content:"> "}
   .card h3{font-size:1rem}
   .checklist .btn{margin-left:auto}
 }
-@media (prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}.card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.zone.on .tendon{animation:none}.cursor{animation:none}html{scroll-behavior:auto}.card:hover{transform:none}}

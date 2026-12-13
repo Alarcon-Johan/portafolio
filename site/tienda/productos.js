@@ -259,3 +259,16 @@ export const kits = [
     listo: false,
   },
 ];
+
+// =====================================================================
+//  PLANO DE LA MANO — dónde va cada pieza (sección "plano").
+//  zona = parte del dibujo que se ilumina: dedo, palma, tendon, antebrazo, energia
+//  items = ids de productos de arriba.
+// =====================================================================
+export const plano = [
+  { zona: "tendon",    titulo: "Tendones",          texto: "Hilo de pescar que corre por dentro del dedo, guiado por popotes. Cuando el servo lo jala, el dedo se cierra.", items: ["hilo-nylon"] },
+  { zona: "dedo",      titulo: "Dedos",             texto: "Falanges de cartón con bisagras dobladas. Una liga por fuera hace que el dedo regrese al soltar el tendón.", items: ["pistola-silicon"] },
+  { zona: "palma",     titulo: "Palma",             texto: "Aquí caben los micro servos MG90S, uno por dedo, cerca de donde nace cada tendón.", items: ["servo-mg90s"] },
+  { zona: "antebrazo", titulo: "Antebrazo",         texto: "El cerebro y la fuerza: el Arduino (o ESP32) y el MG995, que tiene fuerza para jalar varios tendones.", items: ["arduino-uno", "esp32", "servo-mg995", "pca9685"] },
+  { zona: "energia",   titulo: "Energía",           texto: "Los servos comen mucha corriente. Fuente propia de 5 V y un capacitor grande evitan que el Arduino se reinicie.", items: ["fuente-5v", "capacitores", "portapilas-4aa"] },
+];
