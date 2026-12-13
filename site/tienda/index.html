@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#07090b">
 <link rel="stylesheet" href="./tienda.css">
 <script type="module" src="./tienda.js"></script>
+<script type="module" src="./sim.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -21,6 +22,7 @@
   <nav aria-label="Secciones">
     <a href="#electronica">electrónica</a>
     <a href="#plano">plano</a>
+    <a href="#codigo">código</a>
     <a href="#kits">kits</a>
     <a href="https://www.instagram.com/johan_labs/" target="_blank" rel="noopener">instagram</a>
   </nav>
@@ -85,6 +87,38 @@
         </g>
       </svg>
       <div class="plano-info" id="plano-info" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="codigo" class="block">
+    <div class="block-head">
+      <p class="prompt">&gt; arduino --simular</p>
+      <h2>Código que puedes ver funcionar</h2>
+      <p class="sub">Elige un ejemplo: la línea que se ilumina es la que el Arduino está ejecutando en ese momento.</p>
+    </div>
+    <div class="tabs" id="code-tabs" role="toolbar" aria-label="Ejemplos de código"></div>
+    <div class="code-grid">
+      <div class="code-box">
+        <div class="code-head"><span>sketch.ino</span><button type="button" class="btn copy-code" id="code-copy">Copiar código</button></div>
+        <pre id="code-lines" class="code"></pre>
+      </div>
+      <div class="sim-box">
+        <p class="sub" id="code-idea"></p>
+        <svg id="sim" viewBox="0 0 360 260" role="img" aria-label="Simulación: servo jalando el tendón de un dedo">
+          <rect width="360" height="260" fill="url(#grid2)"/>
+          <defs><pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#12302c"/></pattern></defs>
+          <text x="96" y="238" class="lbl">servo · pin 9</text>
+          <rect x="56" y="178" width="80" height="36" rx="4" class="body"/>
+          <circle cx="96" cy="196" r="7" class="hub"/>
+          <g id="sim-horn"><rect x="96" y="191" width="40" height="10" rx="5" class="horn"/></g>
+          <rect x="226" y="146" width="48" height="92" rx="10" class="palm"/>
+          <text x="250" y="252" class="lbl">palma</text>
+          <polyline id="sim-tendon" class="tendon" points=""/>
+          <g id="sim-finger"><line class="ph"/><line class="ph"/><line class="ph"/></g>
+        </svg>
+        <p class="readout" id="sim-readout"></p>
+        <div id="sim-controls"></div>
+      </div>
     </div>
   </section>
 
