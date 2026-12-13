@@ -13,8 +13,8 @@ export const comunidad = {
     categoria: "Announcements",
     categoriaId: "",   // data-category-id
   },
-  seguidores: 5913,           // actualízalo cuando quieras
-  actualizado: "12 dic 2026",
+  seguidores: 6500,           // actualízalo cuando quieras
+  actualizado: "13 dic 2026",
   comentaristas: [
     { user: "ing.ikerdiaz", n: 5 },
     { user: "moxxie5217", n: 3 },
