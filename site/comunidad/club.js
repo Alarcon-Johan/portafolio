@@ -2,9 +2,9 @@
 // Para poner el video: sube el mp4 a site/comunidad/ y escribe su nombre en `video`
 // (ej. 'club-intro.mp4'), o pega el id de YouTube en `youtube` (ej. 'dQw4w9WgXcQ').
 export const club = {
-  video: '',
+  video: 'club-intro.mp4',
   youtube: '',
-  poster: '',
+  poster: 'club-intro.jpg',
   checkout: 'https://pay.hotmart.com/P108968336X',
   precio: '199 MXN al mes',
 };
