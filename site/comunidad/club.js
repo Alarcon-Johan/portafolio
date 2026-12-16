@@ -6,7 +6,7 @@ export const club = {
   youtube: '',
   poster: 'club-intro.jpg',
   checkout: 'https://pay.hotmart.com/P108968336X',
-  precio: '199 MXN al mes',
+  precio: '≈ 230 MXN al mes',
 };
 
 const box = document.getElementById('club-video');

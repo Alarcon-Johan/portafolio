@@ -345,3 +345,4 @@ ul.com-list{list-style:none;padding:0}
 .club-fund{margin-top:14px;padding:12px 14px;border:1px dashed #1d7f70;border-radius:10px;font-size:.86rem;color:var(--muted)}
 .club-fund-h{color:#3ee0c4;font-weight:700;margin-bottom:4px}
 .club-fund ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+.club-tax{margin-top:4px;font-size:.75rem;color:var(--dim)}
