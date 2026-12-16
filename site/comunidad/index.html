@@ -16,12 +16,14 @@
 <script type="module" src="./sim.js"></script>
 <script type="module" src="./arduino.js"></script>
 <script type="module" src="./comunidad-ui.js"></script>
+<script type="module" src="./club.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="top">
   <a class="brand" href="#main">johan_labs<span class="cursor">_</span></a>
   <nav aria-label="Secciones">
+    <a href="#club">club</a>
     <a href="#electronica">electrónica</a>
     <a href="#plano">plano</a>
     <a href="#arduino">arduino</a>
@@ -33,6 +35,30 @@
 </header>
 
 <main id="main">
+  <section id="club" class="club" aria-labelledby="club-h">
+    <div class="club-head">
+      <p class="prompt">&gt; ./fundadores_del_futuro</p>
+      <h2 id="club-h">Fundadores del <em>Futuro</em></h2>
+      <p class="sub">La comunidad donde aprendes conmigo Arduino y electrónica desde cero, y donde tu proyecto se escucha.</p>
+    </div>
+    <div class="club-grid">
+      <div class="club-video" id="club-video"></div>
+      <div class="club-info">
+        <ul class="club-list">
+          <li><b>&gt; Curso de Arduino desde cero</b><span>8 clases cortas en Tinkercad: sin comprar nada, hasta mover el dedo de una prótesis.</span></li>
+          <li><b>&gt; Reto del mes</b><span>Subes tu proyecto, lo comento, y los 3 ganadores salen en un video y una entrevista en @johan_labs.</span></li>
+          <li><b>&gt; Acompañamiento</b><span>Canal de ayuda cuando te atoras y canal para compartir tus avances.</span></li>
+          <li><b>&gt; La prótesis, antes que nadie</b><span>Avances y planos antes que en Instagram. Diseño 3D: próximamente.</span></li>
+        </ul>
+        <p class="club-price"><b id="club-precio">199 MXN al mes</b> · cancelas cuando quieras</p>
+        <div class="cta">
+          <a class="btn solid" data-club-pay href="https://pay.hotmart.com/P108968336X" target="_blank" rel="noopener">Unirme al club</a>
+          <a class="btn" href="#electronica">Primero ver lo gratis ↓</a>
+        </div>
+        <p class="club-free">Los reels, planos y código siguen siendo <strong>gratis</strong>. El club es para quien quiere ir más a fondo.</p>
+      </div>
+    </div>
+  </section>
   <section class="hero">
     <div class="hero-copy">
       <p class="prompt">&gt; johan_labs // hecha con la comunidad</p>
