@@ -391,19 +391,6 @@ for (const [label,href] of contactMethods) {
 // Motion layer
 const signal = document.querySelector('.hero-figure figcaption pre');
 if (signal) scope(signal);
-const portraitPre = document.querySelector('#intro-ascii');
-const introVideo = document.querySelector('.intro-video video');
-const introPlay = document.querySelector('#intro-play');
-if (portraitPre && introVideo && introPlay) {
-  const player = asciiPlayer(portraitPre, new URL('./ascii/johan.json', import.meta.url), 10);
-  localize(introPlay.querySelector('span'), ui.playIntro);
-  introPlay.addEventListener('click', () => {
-    player.stop();
-    introPlay.hidden = true;
-    introVideo.hidden = false;
-    introVideo.play().catch(() => {});
-  });
-}
-tilt(document.querySelectorAll('.hero-figure, .service, .project .media, .callout, .step, .intro-video, .more-card, .job, .tool-group'));
+tilt(document.querySelectorAll('.hero-figure, .service, .project .media, .callout, .step, .more-card, .job, .tool-group'));
 reveal(document.querySelectorAll('.service, .project, .step, .callout, .intro-video, .about-copy, .contact, .section-lede, .more-card, .job, .tool-group, .education, .research-points li'), '.label, h2, h3');
 reveal(document.querySelectorAll('main > section > h2, main > section > .label'), 'h2, .label');

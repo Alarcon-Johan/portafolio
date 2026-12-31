@@ -29,7 +29,7 @@ export const spanish = {
   experienceNav:'Experiencia', experienceLabel:'TRAYECTORIA', experienceTitle:'Experiencia', educationLabel:'FORMACIÓN',
   skillsLabel:'HERRAMIENTAS', skillsTitle:'Lo que manejo', moreLabel:'MÁS PROYECTOS', moreTitle:'Más trabajo de ingeniería',
   approachLabel:'CÓMO TRABAJO', experienceCta:'Ver mi experiencia', trust3:'Experiencia en laboratorios industriales',
-  researchLabel:'INVESTIGACIÓN', researchTitle:'Mano biónica MP-Ultra y su modelo matemático',
+  researchLabel:'INVESTIGACIÓN', researchNav:'Investigación', researchCta:'Ver la mano biónica', researchTitle:'Mano biónica MP-Ultra y su modelo matemático',
   researchIntro:'Una mano robótica que diseñé desde cero: cinco dedos, una palma que se arquea y un pulgar que alcanza a los demás. Más de 200 piezas, 23 giros y 17 servos, con hilos internos que abren y cierran cada dedo sin ligas. Está completa en CAD y todavía no se imprime: antes la modelé matemáticamente (cinemática, espacio de trabajo, agarre, fuerza y esfuerzo) para saber qué va a poder hacer.',
   researchNote:'Las figuras muestran proporciones y resultados del modelo; las medidas del diseño son privadas.', researchHint:'Toca una lámina para verla completa.', researchVideo:'Cómo funciona la mano, de una articulación al movimiento completo.',
   footer:'Desarrollador de prototipos · Firmware · CAD · Visión · Monterrey, MX'

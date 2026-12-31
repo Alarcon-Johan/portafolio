@@ -189,8 +189,6 @@ body:has(#cad-dialog[open]){overflow:hidden}
 .experience span{color:var(--muted)}
 .tools-line{margin-top:26px;color:var(--muted);font-size:.95rem}
 .tools-line .label{display:block;margin-bottom:6px}
-.intro-video video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:3px;background:#101114;object-fit:cover}
-.intro-video figcaption{margin-top:10px;color:var(--muted);font-size:.9rem}
 .contact .primary{font-size:1.05rem}
 @media(max-width:760px){.header{position:static}.about{grid-template-columns:1fr}.callout{flex-direction:column;align-items:flex-start}.header-actions{margin-left:auto}}
 
@@ -231,11 +229,6 @@ body:has(#cad-dialog[open]){overflow:hidden}
 @keyframes float{to{translate:0 -10px}}
 
 /* About: ASCII portrait that turns into the real video. */
-.intro-frame{position:relative;aspect-ratio:5/4;border:1px solid var(--line);border-radius:3px;background:radial-gradient(ellipse at 50% 40%,#2a2522,#111113 70%);overflow:hidden}
-.intro-frame .ascii{inset:0}
-.intro-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0004 3px 4px)}
-#intro-play{position:absolute;left:16px;bottom:16px;z-index:3;gap:8px}
-.intro-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4}
 
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.tilt{transform:none!important}.hero h1::after,.hero-figure{animation:none}}
 
@@ -290,3 +283,6 @@ body:has(#cad-dialog[open]){overflow:hidden}
 .research-video video{width:100%;aspect-ratio:9/16;background:#f4f2ee;border:1px solid var(--line);border-radius:3px;display:block}
 .research-video figcaption{color:var(--muted);font:.85rem ui-monospace,monospace;margin-top:6px}
 @media (max-width:720px){.research-media{grid-template-columns:1fr}.research-video{max-width:260px}}
+
+.about.solo{grid-template-columns:1fr;max-width:900px}
+#research{scroll-margin-top:84px}
