@@ -20,6 +20,10 @@
       [
         "I worked on a Python vision control system designed to observe a human hand through a camera and mirror its movements.",
         "Trabajé en un sistema de control con visión artificial en Python para observar una mano humana con una cámara e imitar sus movimientos."
+      ],
+      [
+        "Earlier generations went from a cardboard prototype (Mauricio, 2023) through MP1 and KP1 to HUGH. Lessons along the way: weak finger force, PTFE guides that were too stiff and return elastics that raised the closing effort.",
+        "Las generaciones anteriores fueron de un prototipo de cartón (Mauricio, 2023) a MP1, KP1 y HUGH. Lecciones en el camino: poca fuerza por dedo, guías de PTFE demasiado rígidas y ligas de retorno que aumentaban el esfuerzo de cierre."
       ]
     ],
     "brief": [
@@ -95,25 +99,29 @@
     "model": "Maquina_web.glb",
     "ascii": "nopal.json",
     "title": [
-      "Automated Nopal Processing Machine",
-      "Máquina automatizada para procesar nopales"
+      "Automated Nopal Processing Machine (Nopalea Industrias)",
+      "Máquina automatizada para procesar nopales (Nopalea Industrias)"
     ],
     "stage": [
-      "Mechanical CAD · Control development",
-      "CAD mecánico · Desarrollo de control"
+      "Mechanical design · Controls · Installed",
+      "Diseño mecánico · Control · Instalado"
     ],
     "details": [
       [
-        "I designed the rollers, transmission, guides and adjustment mechanism in Fusion 360. The CAD showcases their mechanical layout.",
-        "Diseñé los rodillos, la transmisión, las guías y el mecanismo de ajuste en Fusion 360. El CAD muestra su disposición mecánica."
+        "An existing 24 V DC machine with a gearbox and rollers carrying three rows of blades. The operator adjusted a knob by hand for each pad’s thickness.",
+        "Máquina existente de 24 V DC con caja de engranes y rodillos con tres hileras de navajas. El operador ajustaba a mano una perilla según el grosor de cada nopal."
       ],
       [
-        "The planned automatic adjustment uses a spring-loaded roller follower, a potentiometer and a NEMA 23 stepper driven by a TB6600.",
-        "El ajuste automático previsto usa un palpador de rodillos con resorte, un potenciómetro y un motor paso a paso NEMA 23 con driver TB6600."
+        "I designed a two-roller spring-loaded follower with a potentiometer that turns the pad’s thickness into a position signal, plus a NEMA 23 (2.8 A) with a TB6600 driver to replace the manual adjustment.",
+        "Diseñé un palpador de dos rodillos con resorte y potenciómetro que convierte el grosor en una señal de posición, y un NEMA 23 (2.8 A) con driver TB6600 que sustituye el ajuste manual."
       ],
       [
-        "My development work includes an Arduino Mega, a 24 V supply, a buck converter and PETG 3D printing for mechanism components.",
-        "En el desarrollo he trabajado con Arduino Mega, una fuente de 24 V, un convertidor buck e impresión 3D en PETG para componentes del mecanismo."
+        "The transmission and its mounts were designed in Fusion 360 to fit the space left in the machine, with bevel gears and an M8 thread, and printed in PETG. I installed the transmission and mounted the driver; the controller is an Arduino Mega with a 24 V 10 A supply, a buck converter and an emergency stop.",
+        "Diseñé en Fusion 360 la transmisión y sus soportes para caber en el espacio libre de la máquina, con engranes cónicos y rosca M8, impresos en PETG. Instalé la transmisión y monté el driver; el control es un Arduino Mega con fuente de 24 V y 10 A, convertidor buck y paro de emergencia."
+      ],
+      [
+        "Next: full-system tests with real material, checking the follower reading against the actual roller gap.",
+        "Siguiente: pruebas del conjunto con material real, comparando la lectura del palpador con la abertura real de los rodillos."
       ]
     ],
     "brief": [
