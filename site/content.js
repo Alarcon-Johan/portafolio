@@ -29,6 +29,9 @@ export const spanish = {
   experienceNav:'Experiencia', experienceLabel:'TRAYECTORIA', experienceTitle:'Experiencia', educationLabel:'FORMACIÓN',
   skillsLabel:'HERRAMIENTAS', skillsTitle:'Lo que manejo', moreLabel:'MÁS PROYECTOS', moreTitle:'Más trabajo de ingeniería',
   approachLabel:'CÓMO TRABAJO', experienceCta:'Ver mi experiencia', trust3:'Experiencia en laboratorios industriales',
+  researchLabel:'INVESTIGACIÓN', researchTitle:'Mano biónica MP-Ultra y su modelo matemático',
+  researchIntro:'Una mano robótica que diseñé desde cero: cinco dedos, una palma que se arquea y un pulgar que alcanza a los demás. Más de 200 piezas, 23 giros y 17 servos, con hilos internos que abren y cierran cada dedo sin ligas. Está completa en CAD y todavía no se imprime: antes la modelé matemáticamente (cinemática, espacio de trabajo, agarre, fuerza y esfuerzo) para saber qué va a poder hacer.',
+  researchNote:'Las figuras muestran proporciones y resultados del modelo; las medidas del diseño son privadas.', researchHint:'Toca una lámina para verla completa.', researchVideo:'Cómo funciona la mano, de una articulación al movimiento completo.',
   footer:'Desarrollador de prototipos · Firmware · CAD · Visión · Monterrey, MX'
 };
 
@@ -103,9 +106,6 @@ export const toolkit = [
 ];
 
 export const moreProjects = [
-  {id:'mp-ultra', stage:['CAD · in progress','CAD · en desarrollo'], title:['MP-Ultra — next-generation bionic hand','MP-Ultra — mano biónica de nueva generación'],
-   copy:['A from-scratch redesign of my hand. The index finger is fully modeled: four joints and three servos (base, middle with a coupled tip, lateral), internal tendons that both open and close the finger with no elastics, and a potentiometer for position feedback. Next step: print and bench-test one finger before the palm.','Rediseño desde cero de mi mano. El dedo índice está modelado completo: cuatro articulaciones y tres servos (base, medio con punta acoplada y lateral), tendones internos que abren y cierran el dedo sin ligas, y un potenciómetro para leer la posición. Siguiente paso: imprimir y probar en banco un dedo antes de la palma.'],
-   tags:['Fusion 360',['Kinematic model','Modelo cinemático'],['Tendons','Tendones'],'Servos']},
   {id:'valves', stage:['Controls · bench tested','Control · probado en banco'], title:['Valve control for a water attraction','Control de válvulas para una atracción acuática'],
    copy:['Independent control of three 24 VAC solenoid valves with Arduino, a relay module and PC817/NPN interfaces. Bench tests showed a relay “clack” on DC did not mean the valve opened; on 24 VAC it did. A transformer giving about 6 V on 127 V mains led me back to its primary, secondary and tap selection.','Control independiente de tres válvulas solenoides de 24 VCA con Arduino, módulo de relés e interfaces PC817/NPN. En banco comprobé que el “clack” con corriente directa no significaba que la válvula abriera; con 24 VCA sí. Un transformador que entregaba unos 6 V en red de 127 V me llevó a revisar primario, secundario y toma.'],
    tags:['Arduino',['Relays','Relés'],'24 VAC',['Diagnostics','Diagnóstico']]},
@@ -115,13 +115,52 @@ export const moreProjects = [
   {id:'johanlabs', stage:['Ongoing','Activo'], title:['Johan Labs — engineering education','Johan Labs — divulgación de ingeniería'],
    copy:['Instagram series explaining electronics and robotics from zero: servos, multimeters, finger transmissions and the math model of a bionic hand. I write the scripts and animate the technical visuals. 9,000+ followers; one reel passed 280K views. It comes with a free page of Arduino code and live simulations.','Serie en Instagram que explica electrónica y robótica desde cero: servos, multímetros, transmisiones de dedos y el modelo matemático de una mano biónica. Escribo los guiones y animo las visualizaciones técnicas. Más de 9,000 seguidores; un reel pasó las 280 mil reproducciones. La acompaña una página gratuita con código de Arduino y simulaciones en vivo.'],
    tags:[['Scripts','Guiones'],'Manim · Blender',['Arduino sims','Simulaciones Arduino']], link:['./comunidad/','Open the page','Ver la página']},
-  {id:'chispa', show:false, stage:['Prototype','Prototipo'], title:['Chispa — mechatronics for schools','Chispa — mecatrónica para escuelas'],
+  {id:'chispa', wide:true, stage:['Prototype','Prototipo'], title:['Chispa — mechatronics for schools','Chispa — mecatrónica para escuelas'],
    copy:['A web app that teaches mechatronics from zero to technical-school students: from the atom and Ohm’s law to motors, PWM and ladder logic, with an animation in every lesson, an 18-component lab and very visible error feedback. Includes a 50-minute class practice with a teacher guide and rubric.','App web que enseña mecatrónica desde cero a estudiantes de bachillerato técnico: del átomo y la ley de Ohm a motores, PWM y lógica escalera, con una animación en cada lección, un laboratorio de 18 componentes y retroalimentación de errores muy visible. Incluye una práctica de 50 minutos con guía docente y rúbrica.'],
-   tags:['JavaScript',['Simulation','Simulación'],['Education','Educación']]},
+   tags:['JavaScript',['Simulation','Simulación'],['Education','Educación']],
+   images:[{file:'chispa-inicio.webp',label:['Home: live Ohm’s law circuit','Inicio: circuito de Ohm en vivo']},{file:'chispa-ohm.webp',label:['Lesson with animation','Lección con animación']},{file:'chispa-control.webp',label:['Motor start/stop with latching','Arranque y paro con enclavamiento']},{file:'chispa-retos.webp',label:['Self-checking challenges','Retos que se validan solos']}]},
   {id:'tezerak', stage:['Pilot design','Diseño de piloto'], title:['Workshop automation with Tezerak','Automatización para talleres con Tezerak'],
    copy:['Two services for machine shops: automatic intake of quote requests (incomplete requests, drawings, CAD, PDFs, photos) and follow-up of pending orders. I designed validation forms, messages and response logs, and scoped a pilot to confirm the shop recognizes the problem first.','Dos servicios para talleres: recepción automática de solicitudes de cotización (solicitudes incompletas, planos, CAD, PDF y fotos) y seguimiento de órdenes pendientes. Diseñé formularios de validación, mensajes y registros de respuesta, y definí un piloto para confirmar primero que el taller reconoce el problema.'],
    tags:['n8n',['Forms','Formularios'],['Process design','Diseño de procesos']]}
 ];
+
+export const research = {
+  points:[
+    [['23 joints with 17 servos','23 giros con 17 servos'],['Four fingers with four joints, a five-axis thumb and a palm that arches. Some joints move together, as in the human hand, so q = Cu maps 17 servos to 23 joints.','Cuatro dedos de cuatro giros, un pulgar de cinco ejes y una palma que se arquea. Algunas articulaciones se mueven juntas, como en la mano humana, así que q = Cu lleva 17 servos a 23 giros.']],
+    [['One servo fewer, about 90 % of the reach','Un servo menos, cerca del 90 % del alcance'],["Coupling the middle and tip joints keeps about 90 % of each fingertip's workspace with three servos instead of four, computed by counting cubes over thousands of postures.",'Al unir la media y la punta, cada yema conserva cerca del 90 % de su espacio de trabajo con tres servos en lugar de cuatro, calculado contando cubos sobre miles de posturas.']],
+    [['Thumb and palm arch','Pulgar y arco de la palma'],['Thumb axes taken from published measurements of real thumbs (product of exponentials). With the arched palm the thumb shares more than twice as much space with the ring finger; it scores 6 of 10 on the Kapandji test.','Ejes del pulgar tomados de mediciones publicadas de pulgares reales (producto de exponenciales). Con la palma arqueada el pulgar comparte más del doble de espacio con el anular; saca 6 de 10 en la prueba de Kapandji.']],
+    [['Grasp and fine manipulation','Agarre y manejo fino'],['Grasp matrix and friction cones for a cylinder and a sphere, the Ferrari-Canny quality metric, and the Yoshikawa manipulability ellipsoid to find where the finger controls best.','Matriz de agarre y conos de fricción para un cilindro y una esfera, la métrica de calidad de Ferrari y Canny, y el elipsoide de manipulabilidad de Yoshikawa para ver dónde controla mejor el dedo.']],
+    [['Tendons and friction','Hilos y fricción'],["Each servo's thread is a sum of radius × angle (s = Rθ); the same matrix, transposed, gives joint torque. The capstan equation shows that lowering friction from 0.20 to 0.05 almost doubles the force that reaches the fingertip.",'El hilo de cada servo es una suma de radio por ángulo (s = Rθ); la misma matriz, transpuesta, da el par en cada giro. La ecuación del cabrestante muestra que bajar la fricción de 0.20 a 0.05 casi duplica la fuerza que llega a la yema.']],
+    [["Strength, and what's left",'Resistencia, y lo que falta'],['Stress per part in PETG with one kilogram at the fingertip: the weakest part is at 64 % of its limit. Everything is calculated with the model; printing, measuring the real friction and the physical test come next.','Esfuerzo por pieza en PETG con un kilo en la yema: la más cargada llega al 64 % de lo que aguanta. Todo está calculado con el modelo; falta imprimir, medir la fricción real y la prueba física.']]
+  ],
+  figures:[
+    {file:'mano/lamina_01.webp', label:['Designing a robotic hand','Diseño de una mano robótica']},
+    {file:'mano/lamina_02.webp', label:['Exploded view: 200+ parts','Vista explotada: más de 200 piezas']},
+    {file:'mano/lamina_03.webp', label:['How many motions it has: 23 joints, 17 servos','Cuántos movimientos tiene: 23 giros, 17 servos']},
+    {file:'mano/lamina_04.webp', label:['Fewer servos, almost the same reach','Menos servos, casi el mismo alcance']},
+    {file:'mano/lamina_05.webp', label:['Range of each joint','Giro de cada articulación']},
+    {file:'mano/lamina_06.webp', label:['Closing a fist: a logarithmic spiral','Cierre de puño: una espiral logarítmica']},
+    {file:'mano/lamina_07.webp', label:['The palm arch','El arco de la palma']},
+    {file:'mano/lamina_08.webp', label:['What the arch is for','¿De qué sirve el arco?']},
+    {file:'mano/lamina_09.webp', label:['The five axes of the thumb','Los cinco ejes del pulgar']},
+    {file:'mano/lamina_10.webp', label:['Opposition','Oposición']},
+    {file:'mano/lamina_11.webp', label:['Where thumb and index meet','Dónde se encuentran pulgar e índice']},
+    {file:'mano/lamina_12.webp', label:['Kapandji test: 6 of 10','Prueba de Kapandji: 6 de 10']},
+    {file:'mano/lamina_13.webp', label:['Grasping a cylinder and a sphere','Agarre de un cilindro y de una esfera']},
+    {file:'mano/lamina_14.webp', label:['Is the grasp firm?','¿Queda bien sujeto?']},
+    {file:'mano/lamina_15.webp', label:['Hard grasps and postures','Agarres y posturas difíciles']},
+    {file:'mano/lamina_16.webp', label:['Workspace of every fingertip','Espacio de trabajo de cada yema']},
+    {file:'mano/lamina_17.webp', label:['Fine manipulation','Manejo fino']},
+    {file:'mano/lamina_18.webp', label:['Manipulability in 3D','La función de manejo en 3D']},
+    {file:'mano/lamina_19.webp', label:['Force that reaches the fingertip','Fuerza que llega por el hilo']},
+    {file:'mano/lamina_20.webp', label:['Will it hold? Stress per part','¿Aguanta? Esfuerzo por pieza']},
+    {file:'mano/dedo_mp_ultra-1_dedo.webp', label:['Index finger, extended and flexed','Dedo índice, extendido y flexionado']},
+    {file:'mano/dedo_mp_ultra-3_hilos.webp', label:['Finger: tendon transmission matrix','Dedo: matriz de transmisión por hilos']},
+    {file:'mano/dedo_mp_ultra-4_compensacion.webp', label:['Finger: base compensation','Dedo: compensación de la base']},
+    {file:'mano/dedo_mp_ultra-5_agarre.webp', label:['Finger: adaptive grasp','Dedo: agarre adaptable']},
+    {file:'mano/dedo_mp_ultra-6_par.webp', label:['Finger: torque at each joint','Dedo: par en cada articulación']}
+  ]
+};
 
 export const approach = [
   [['Start from what the operator already does','Empezar por lo que ya hace el operador'],['On the nopal machine, automating meant first understanding the knob the operator turned by hand for each pad’s thickness.','En la máquina de nopales, automatizar empezó por entender la perilla que el operador giraba a mano según el grosor de cada nopal.']],
