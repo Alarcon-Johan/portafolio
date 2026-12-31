@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Johan Martínez — Prototype Developer: Hardware &amp; Software</title>
-<meta name="description" content="Freelance prototype developer in Monterrey, Mexico: ESP32 and Arduino firmware (including fixing AI-generated code), Fusion 360 enclosures and functional parts, computer vision and Blender product animations.">
+<meta name="description" content="Johan Martínez, mechatronics prototype developer in Monterrey, Mexico: math models, Fusion 360 design, electronics, ESP32/Arduino firmware, Python and computer vision, plus failure analysis and metrology experience at Magna Electronics and Energy Mart.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Johan Martínez — Prototype Developer: Hardware &amp; Software">
 <meta property="og:description" content="ESP32/Arduino firmware, Fusion 360 enclosures, computer vision and 3D product animations. Remote, worldwide.">
@@ -20,22 +20,25 @@
 <header class="shell header">
 <a class="brand" href="#main"><span>JM</span> Johan Martínez</a>
 <nav aria-label="Sections">
-<a href="#services" data-t="skills">Services</a><a href="#projects" data-t="projects">Projects</a><a href="#process" data-t="processNav">Process</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a>
+<a href="#research" data-t="researchNav">Research</a><a href="#projects" data-t="projects">Projects</a><a href="#experience" data-t="experienceNav">Experience</a><a href="#services" data-t="skills">Services</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a>
 </nav>
 <div class="header-actions"><a class="primary hire" href="#contact" data-t="hire">Hire me</a><button id="language" type="button" lang="es">ES</button></div>
 </header>
 <main id="main" class="shell">
 <section class="hero">
 <div class="hero-copy">
-<p class="label" data-t="heroLabel">PROTOTYPE DEVELOPER · HARDWARE + SOFTWARE</p>
+<p class="label" data-t="heroLabel">MECHATRONICS PROTOTYPE DEVELOPER</p>
 <h1 data-t="headline">From idea to a
 working prototype</h1>
-<p class="lede" data-t="intro">I’m Johan, a mechatronics developer in Monterrey, Mexico. I design the enclosure, write the firmware and build the vision software, so your project doesn’t bounce between three freelancers.</p>
+<p class="lede" data-t="intro">I’m Johan, a mechatronics developer in Monterrey, Mexico. I take a prototype end to end: the math model, the Fusion 360 design, the electronics, the firmware and the Python software. I also diagnosed automotive and energy electronics in industrial warranty labs, so I design knowing how real devices fail.</p>
 <ul class="disciplines"><li><span aria-hidden="true">⎓</span><span data-t="embedded">ESP32 &amp; Arduino firmware</span></li><li><span aria-hidden="true">⚙</span><span data-t="mechanical">Fusion 360 CAD</span></li><li><span aria-hidden="true">◎</span><span data-t="vision">Computer vision</span></li><li><span aria-hidden="true">▣</span><span data-t="animation">3D product animation</span></li></ul>
-<div class="actions"><a class="primary" href="#contact" data-t="quote">Get a free quote</a><a class="services-link" href="#projects" data-t="work">See my projects</a></div>
-<ul class="trust"><li data-t="trust1">Remote · worldwide</li><li data-t="trust2">Replies within 24 h</li><li data-t="trust3">Source files included</li></ul>
+<div class="actions"><a class="primary" href="#contact" data-t="quote">Get a free quote</a><a class="secondary" href="#research" data-t="researchCta">See the bionic hand</a><a class="services-link" href="#experience" data-t="experienceCta">See my experience</a></div>
+<ul class="trust"><li data-t="trust1">Remote work and freelance</li><li data-t="trust2">Replies within 24 h</li><li data-t="trust3">Industrial lab experience</li></ul>
 </div>
 <figure class="hero-figure"><div id="featured-viewer"><img class="initial-poster" src="./assets/defenitive.webp" alt="DFNTIVE" fetchpriority="high"></div><figcaption><div><strong>DFNTIVE</strong><span data-t="cad">Vision-guided bionic hand</span></div><pre aria-hidden="true">[ o ]──┤▁▃▆▂▅├</pre></figcaption></figure>
+</section>
+
+<section class="section" id="research"><p class="label" data-t="researchLabel">RESEARCH</p><h2 data-t="researchTitle">MP-Ultra bionic hand and its math model</h2><p class="lede section-lede" data-t="researchIntro">A robotic hand I designed from scratch: five fingers, a palm that arches and a thumb that reaches the others. Over 200 parts, 23 joints and 17 servos, with internal threads that open and close each finger without elastics. It is complete in CAD and not printed yet: first I modeled it mathematically (kinematics, workspace, grasp, force and stress) to know what it will be able to do.</p><div class="research-media"><figure class="research-video"><video src="./assets/mano/como_funciona.mp4" poster="./assets/mano/como_funciona.webp" muted loop playsinline controls preload="none"></video><figcaption data-t="researchVideo">How the hand works, from one joint to the full motion.</figcaption></figure><div class="figures" id="research-figures" tabindex="0"></div></div><p class="research-note"><span data-t="researchHint">Tap a slide to see it full size.</span> <span data-t="researchNote">Figures show proportions and model results; the design’s dimensions are private.</span></p><ul class="research-points" id="research-points"></ul>
 </section>
 
 <section class="section" id="services"><p class="label" data-t="servicesLabel">WHAT I CAN BUILD FOR YOU</p><h2 data-t="skills">Services</h2><p class="lede section-lede" data-t="servicesIntro">Pick one service or combine them. Every job ends with working files you own: source code, STEP/STL, renders and a short guide.</p><div id="service-list" class="services"></div>
@@ -49,18 +52,24 @@ working prototype</h1>
 <div id="project-list"><!-- chapters --></div>
 </section>
 
-<section class="section" id="process"><p class="label" data-t="processLabel">HOW WE WORK TOGETHER</p><h2 data-t="processTitle">A simple process</h2><ol id="process-list" class="process"></ol></section>
-
-<section class="section about" id="about">
-<div class="about-copy"><p class="label" data-t="about">About</p><h2>Johan Martínez</h2>
-<p class="lede" data-t="bio">I’m a mechatronics developer who has worked on both sides of a product: building prototypes from scratch, and diagnosing electronics in industrial warranty and repair labs. That second part taught me how real devices fail, and I design to avoid it.</p>
-<ul class="experience" id="experience-list"></ul>
-<p class="tools-line"><span class="label" data-t="toolsLabel">TOOLS</span> Fusion 360 · Blender · ESP32 · Arduino · Raspberry Pi · C/C++ · Python · OpenCV · YOLO · PlatformIO · JavaScript</p>
-</div>
-<figure class="intro-video"><div class="intro-frame"><pre id="intro-ascii" class="ascii" aria-hidden="true"></pre><button id="intro-play" type="button" class="primary"><b aria-hidden="true">▶</b> <span>Play intro</span></button><video controls preload="none" playsinline poster="./assets/intro.webp" aria-label="Video introduction" hidden><source src="./assets/intro.webm" type="video/webm"></video></div><figcaption data-t="videoCaption">30-second intro: who I am and how I work</figcaption></figure>
+<section class="section" id="more"><p class="label more-label" data-t="moreLabel">MORE PROJECTS</p><h2 data-t="moreTitle">More engineering work</h2><div id="more-list" class="more"></div>
 </section>
 
-<section class="section contact" id="contact"><p class="label" data-t="contact">Contact</p><h2 data-t="collab">Let’s build your prototype</h2><p class="lede" data-t="contactIntro">Tell me what you want to build, which board or software you use and your deadline. I’ll reply within 24 hours with a plan and a quote.</p><div class="actions" id="contact-links"></div></section>
+<section class="section" id="experience"><p class="label" data-t="experienceLabel">TRACK RECORD</p><h2 data-t="experienceTitle">Experience</h2><ol id="timeline" class="timeline"></ol><p class="label edu-label" data-t="educationLabel">EDUCATION</p><ul id="education-list" class="education"></ul></section>
+
+<section class="section" id="skills"><p class="label" data-t="skillsLabel">TOOLKIT</p><h2 data-t="skillsTitle">What I work with</h2><div id="toolkit" class="toolkit"></div></section>
+
+<section class="section" id="process"><p class="label" data-t="processLabel">HOW WE WORK TOGETHER</p><h2 data-t="processTitle">A simple process</h2><ol id="process-list" class="process"></ol></section>
+
+<section class="section about solo" id="about">
+<div class="about-copy"><p class="label" data-t="about">About</p><h2>Johan Martínez</h2>
+<p class="lede" data-t="bio">My experience comes from three places: my family’s mechanical workshop, industrial warranty labs and my own prototypes. In the workshop I learned to look at how something is mounted before proposing a change. In the lab, to back a diagnosis with measurements and images. And building prototypes, how much results change between the CAD, the bench test and the assembled machine.</p>
+<p class="label approach-label" data-t="approachLabel">HOW I WORK</p>
+<ul class="experience" id="approach-list"></ul>
+</div>
+</section>
+
+<section class="section contact" id="contact"><p class="label" data-t="contact">Contact</p><h2 data-t="collab">Let’s work together</h2><p class="lede" data-t="contactIntro">I’m looking for remote roles in prototype development, embedded systems, CAD or diagnostics, and I also take freelance projects. Tell me what you need and I’ll reply within 24 hours.</p><div class="actions" id="contact-links"></div></section>
 </main>
 <footer class="shell footer">Johan Martínez <span data-t="footer">Prototype developer · Firmware · CAD · Vision · Monterrey, MX</span></footer>
 <dialog id="cad-dialog" aria-labelledby="cad-caption">

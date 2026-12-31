@@ -1,6 +1,6 @@
 import { projects } from './projects.js';
 import { asciiPlayer, asciiIcon, scope, tilt, reveal } from './fx.js';
-import { profile, dfntiveMedia, spanish, ui, services, process, experience } from './content.js';
+import { profile, dfntiveMedia, spanish, ui, services, process, experience, education, toolkit, moreProjects, approach, research } from './content.js';
 
 let language = 0;
 const translated = [];
@@ -288,17 +288,89 @@ for (const [title, copy] of process) {
   localize(element('h3', step), title);
   localize(element('p', step), copy);
 }
-const experienceList = document.querySelector('#experience-list');
-for (const [title, copy] of experience) {
-  const entry = element('li', experienceList);
+const pair = value => typeof value === 'string' ? [value, value] : value;
+const approachList = document.querySelector('#approach-list');
+for (const [title, copy] of approach) {
+  const entry = element('li', approachList);
   localize(element('strong', entry), title);
   localize(element('span', entry), copy);
 }
-if (profile.portrait) {
-  const portrait = element('img',document.querySelector('#portrait'));
-  portrait.src = profile.portrait;
-  portrait.alt = 'Johan Martínez';
-  portrait.loading = 'lazy';
+const timeline = document.querySelector('#timeline');
+for (const job of experience) {
+  const item = element('li', timeline, 'job');
+  const head = element('div', item, 'job-head');
+  element('h3', head).textContent = job.org;
+  localize(element('span', head, 'job-when'), job.when);
+  localize(element('p', item, 'job-role'), job.role);
+  const list = element('ul', item);
+  for (const point of job.points) localize(element('li', list), point);
+}
+const educationList = document.querySelector('#education-list');
+for (const [title, place] of education) {
+  const entry = element('li', educationList);
+  localize(element('strong', entry), title);
+  localize(element('span', entry), place);
+}
+const toolkitNode = document.querySelector('#toolkit');
+for (const [title, items] of toolkit) {
+  const group = element('div', toolkitNode, 'tool-group');
+  localize(element('h3', group), title);
+  const chips = element('ul', group, 'chips');
+  for (const item of items) localize(element('li', chips), pair(item));
+}
+const figures = document.querySelector('#research-figures');
+for (const figure of research.figures) {
+  gallery.push({ file: figure.file, label: figure.label, project: ['MP-Ultra', 'MP-Ultra'] });
+  const trigger = element('button', figures, 'figure');
+  trigger.type = 'button';
+  trigger.addEventListener('click', () => {
+    showGalleryImage(gallery.findIndex(entry => entry.file === figure.file));
+    galleryDialog.showModal();
+  });
+  const img = element('img', trigger);
+  img.src = new URL('./assets/' + figure.file, import.meta.url);
+  img.loading = 'lazy';
+  img.alt = '';
+  localize(element('span', trigger), figure.label);
+}
+const researchPoints = document.querySelector('#research-points');
+for (const [title, copy] of research.points) {
+  const entry = element('li', researchPoints);
+  localize(element('strong', entry), title);
+  localize(element('span', entry), copy);
+}
+const moreList = document.querySelector('#more-list');
+for (const project of moreProjects) {
+  if (project.show === false) continue;
+  const card = element('article', moreList, project.wide ? 'more-card wide' : 'more-card');
+  card.id = project.id;
+  localize(element('p', card, 'label'), project.stage);
+  localize(element('h3', card), project.title);
+  localize(element('p', card, 'more-copy'), project.copy);
+  const chips = element('ul', card, 'chips');
+  for (const tag of project.tags) localize(element('li', chips), pair(tag));
+  if (project.images) {
+    const shots = element('div', card, 'cad-gallery shots');
+    for (const image of project.images) {
+      gallery.push({ file: image.file, label: image.label, project: project.title });
+      const trigger = element('button', shots);
+      trigger.type = 'button';
+      trigger.addEventListener('click', () => {
+        showGalleryImage(gallery.findIndex(entry => entry.file === image.file));
+        galleryDialog.showModal();
+      });
+      const thumb = element('img', trigger);
+      thumb.src = new URL('./assets/' + image.file, import.meta.url);
+      thumb.loading = 'lazy';
+      thumb.alt = '';
+      localize(element('span', trigger), image.label);
+    }
+  }
+  if (project.link) {
+    const link = element('a', card, 'service-link');
+    link.href = project.link[0];
+    localize(link, project.link.slice(1));
+  }
 }
 const contact = document.querySelector('#contact-links');
 const contactMethods = [
@@ -319,19 +391,6 @@ for (const [label,href] of contactMethods) {
 // Motion layer
 const signal = document.querySelector('.hero-figure figcaption pre');
 if (signal) scope(signal);
-const portraitPre = document.querySelector('#intro-ascii');
-const introVideo = document.querySelector('.intro-video video');
-const introPlay = document.querySelector('#intro-play');
-if (portraitPre && introVideo && introPlay) {
-  const player = asciiPlayer(portraitPre, new URL('./ascii/johan.json', import.meta.url), 10);
-  localize(introPlay.querySelector('span'), ui.playIntro);
-  introPlay.addEventListener('click', () => {
-    player.stop();
-    introPlay.hidden = true;
-    introVideo.hidden = false;
-    introVideo.play().catch(() => {});
-  });
-}
-tilt(document.querySelectorAll('.hero-figure, .service, .project .media, .callout, .step, .intro-video'));
-reveal(document.querySelectorAll('.service, .project, .step, .callout, .intro-video, .about-copy, .contact, .section-lede'), '.label, h2, h3');
+tilt(document.querySelectorAll('.hero-figure, .service, .project .media, .callout, .step, .more-card, .job, .tool-group'));
+reveal(document.querySelectorAll('.service, .project, .step, .callout, .intro-video, .about-copy, .contact, .section-lede, .more-card, .job, .tool-group, .education, .research-points li'), '.label, h2, h3');
 reveal(document.querySelectorAll('main > section > h2, main > section > .label'), 'h2, .label');

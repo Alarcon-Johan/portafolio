@@ -189,8 +189,6 @@ body:has(#cad-dialog[open]){overflow:hidden}
 .experience span{color:var(--muted)}
 .tools-line{margin-top:26px;color:var(--muted);font-size:.95rem}
 .tools-line .label{display:block;margin-bottom:6px}
-.intro-video video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:3px;background:#101114;object-fit:cover}
-.intro-video figcaption{margin-top:10px;color:var(--muted);font-size:.9rem}
 .contact .primary{font-size:1.05rem}
 @media(max-width:760px){.header{position:static}.about{grid-template-columns:1fr}.callout{flex-direction:column;align-items:flex-start}.header-actions{margin-left:auto}}
 
@@ -231,10 +229,60 @@ body:has(#cad-dialog[open]){overflow:hidden}
 @keyframes float{to{translate:0 -10px}}
 
 /* About: ASCII portrait that turns into the real video. */
-.intro-frame{position:relative;aspect-ratio:5/4;border:1px solid var(--line);border-radius:3px;background:radial-gradient(ellipse at 50% 40%,#2a2522,#111113 70%);overflow:hidden}
-.intro-frame .ascii{inset:0}
-.intro-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0004 3px 4px)}
-#intro-play{position:absolute;left:16px;bottom:16px;z-index:3;gap:8px}
-.intro-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4}
 
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.tilt{transform:none!important}.hero h1::after,.hero-figure{animation:none}}
+
+/* Experience timeline, toolkit and more projects. */
+.more-label{margin-top:0}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.more-card{display:flex;flex-direction:column;gap:10px;padding:26px 24px;border:1px solid var(--line);border-radius:3px;background:#161619}
+.more-card .label{margin:0}
+.more-card h3{font-size:1.3rem;letter-spacing:-.02em}
+.more-copy{color:var(--muted)}
+.more-card .service-link{margin-top:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.chips li{padding:3px 9px;border:1px solid var(--line);border-radius:3px;background:#111113;color:var(--text);font-size:.85rem}
+.timeline{margin:0;padding:0;list-style:none;display:grid;gap:14px;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),transparent)}
+.job{margin-left:34px;padding:22px 24px;border:1px solid var(--line);border-radius:3px;background:#161619;position:relative}
+.job::after{content:"";position:absolute;left:-29px;top:28px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 10px #efc3a280}
+.job-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
+.job h3{font-size:1.3rem;letter-spacing:-.02em}
+.job-when{color:var(--accent);font:500 .9rem ui-monospace,monospace}
+.job-role{margin-top:4px;color:var(--text);font-weight:600}
+.job ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px;color:var(--muted)}
+.job ul li{padding-left:20px;position:relative}
+.job ul li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+.edu-label{margin-top:40px}
+.education{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.education li{display:grid;gap:2px;padding:16px 18px;border-left:2px solid #8a6a52;background:#141416}
+.education span{color:var(--muted)}
+.toolkit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.tool-group{padding:22px 22px 24px;border:1px solid var(--line);border-radius:3px;background:#161619}
+.tool-group h3{font-size:1.1rem;letter-spacing:-.01em;margin-bottom:12px}
+.approach-label{margin-top:28px}
+#experience,#skills{scroll-margin-top:84px}
+@media(max-width:760px){.job{margin-left:26px;padding:18px}.job::after{left:-22px}.timeline::before{left:7px}}
+.more-card.wide{grid-column:1/-1}
+.shots{margin-top:8px}
+.shots button{max-width:none;flex:1 1 200px}
+.shots img{height:150px;object-fit:cover;object-position:top}
+/* Research: horizontal figure strip of the hand study. */
+#research,#more{scroll-margin-top:84px}
+.figures{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:#60504a transparent}
+.figure{flex:0 0 clamp(220px,26vw,300px);scroll-snap-align:start;display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:3px;background:#f4f2ee;overflow:hidden;text-align:left}
+.figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block}
+.figure span{display:block;align-self:stretch;width:100%;box-sizing:border-box;padding:9px 11px;background:#19191b;color:var(--text);font:.85rem ui-monospace,monospace;flex:1}
+.figure:hover{border-color:var(--accent)}
+.research-note{margin-top:10px;color:var(--muted);font-size:.9rem}
+.research-points{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.research-points li{display:grid;gap:4px;padding:18px 20px;border-left:2px solid #8a6a52;background:#141416}
+.research-points span{color:var(--muted)}
+.research-media{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:16px;align-items:start}
+.research-video{margin:0}
+.research-video video{width:100%;aspect-ratio:9/16;background:#f4f2ee;border:1px solid var(--line);border-radius:3px;display:block}
+.research-video figcaption{color:var(--muted);font:.85rem ui-monospace,monospace;margin-top:6px}
+@media (max-width:720px){.research-media{grid-template-columns:1fr}.research-video{max-width:260px}}
+
+.about.solo{grid-template-columns:1fr;max-width:900px}
+#research{scroll-margin-top:84px}
